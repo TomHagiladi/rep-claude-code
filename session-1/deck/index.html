@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מצ'אט לסוכן - סדנת קלוד קוד למנהלים, השתתפויות בנכסים, 17.12.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ================= LOOK ================= */
+:root{
+  --g:#75B743; --gd:#5E9A28; --gdd:#3F6E1C; --gl:#9ED174; --gp:#EDF5E4; --gt:#F5FAF0;
+  --red:#AF242A; --ink:#4A4845; --muted:#7A7874; --line:#E2E7DB; --paper:#FFFFFF;
+}
+h1{font-weight:800;font-size:76px;line-height:1.08;color:var(--gdd)}
+h2{font-weight:800;font-size:46px;line-height:1.18;color:var(--gdd);margin-bottom:16px}
+p,li{font-size:26px;line-height:1.5;font-weight:400}
+.lead{font-size:34px;line-height:1.4;font-weight:300}
+.small{font-size:17px;color:var(--muted);line-height:1.45}
+.r{color:var(--red);font-weight:700}
+.g{color:var(--gd);font-weight:700}
+.en{direction:ltr;unicode-bidi:isolate;font-weight:500}
+.mono{font-family:Consolas,'Courier New',monospace;direction:ltr;unicode-bidi:isolate}
+.kick{font-size:18px;letter-spacing:2px;color:var(--gd);font-weight:700;margin-bottom:4px}
+
+.agenda{display:flex;gap:10px;margin-bottom:12px}
+.ag{font-size:16px;padding:4px 14px;border-radius:20px;background:var(--gp);color:var(--muted);font-weight:500;white-space:nowrap}
+.ag.on{background:var(--gd);color:#fff;font-weight:700}
+
+ul.dot{list-style:none}
+ul.dot li{position:relative;padding-right:30px;margin:10px 0}
+ul.dot li:before{content:"";position:absolute;right:4px;top:17px;width:11px;height:11px;border-radius:50%;background:var(--g)}
+ol.nums{list-style:none;counter-reset:n}
+ol.nums li{counter-increment:n;position:relative;padding-right:56px;margin:12px 0}
+ol.nums li:before{content:counter(n);position:absolute;right:0;top:3px;width:38px;height:38px;border-radius:50%;
+  background:var(--gd);color:#fff;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center}
+
+.cards{display:flex;gap:18px}
+.card{flex:1;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:16px 20px}
+.card h4{font-size:27px;font-weight:800;color:var(--gdd);margin-bottom:4px;line-height:1.3}
+.card p{font-size:23px;line-height:1.45}
+.big-cards .card h4{font-size:31px}
+.big-cards .card p{font-size:26px}
+.mid-cards .card h4{font-size:29px}
+.mid-cards .card p{font-size:24px}
+.big-table th{font-size:23px;padding:11px 16px}
+.big-table td{font-size:24px;padding:13px 16px}
+.card.red{border:2px solid var(--red)}
+.card.tint{background:var(--gt)}
+.badge{display:inline-block;background:var(--red);color:#fff;font-size:15px;font-weight:700;border-radius:14px;padding:1px 12px;vertical-align:middle}
+.prompt{background:var(--gt);border:1.5px solid var(--line);border-right:7px solid var(--g);border-radius:10px;padding:14px 20px;font-size:24px;line-height:1.5}
+.prompt .lb{display:block;font-size:15px;letter-spacing:2px;color:var(--gd);font-weight:700;margin-bottom:4px}
+.warnbox{background:#FBF1F1;border:1.5px solid #efd3d3;border-right:7px solid var(--red);border-radius:10px;padding:12px 20px;font-size:23px;line-height:1.45}
+.okline{color:var(--gdd);font-weight:700}
+.line-end{font-size:30px;font-weight:700;color:var(--ink);text-align:center;margin-top:14px}
+
+table{border-collapse:collapse;width:100%}
+th{background:var(--gd);color:#fff;font-weight:700;padding:9px 16px;text-align:right;font-size:21px}
+td{padding:8px 16px;border-bottom:1px solid var(--line);font-size:21px;vertical-align:top;line-height:1.4}
+tbody tr:nth-child(even) td{background:var(--gt)}
+tr.hl td{background:#FDF3D7 !important;font-weight:500}
+
+.shot{display:block;border-radius:10px;box-shadow:0 6px 22px rgba(0,0,0,.14);border:1px solid #d9d9d9;background:#fff}
+.cap{font-size:15px;color:var(--muted);text-align:center;margin-top:6px}
+.two{display:flex;gap:36px;flex:1;min-height:0;align-items:center}
+.two>.tx{flex:1.15;min-width:0}
+.two>.im{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+
+/* app mock windows (illustrations, built from Tom's real screenshots) */
+.win{background:#fff;border:1.5px solid #dadada;border-radius:14px;box-shadow:0 8px 26px rgba(0,0,0,.10);overflow:hidden;display:flex;flex-direction:column}
+.win .bar{background:#F4F4F2;border-bottom:1px solid #e6e6e6;padding:7px 14px;font-size:17px;color:#555;font-weight:700}
+.win .body{padding:12px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.bub{border-radius:14px;padding:9px 14px;font-size:19px;line-height:1.45}
+.bub.me{background:var(--gp);align-self:flex-start;max-width:92%}
+.bub.ai{background:#F6F6F4;align-self:flex-end;max-width:96%}
+.log{display:flex;flex-direction:column;gap:3px}
+.log div{font-size:19px}
+.log div:before{content:"\2713";color:var(--gd);font-weight:800;margin-left:8px}
+.illus{font-size:14px;color:var(--muted);text-align:center}
+
+/* bio rows (slide 2): each line appears together with its logos */
+.bio{display:grid;grid-template-columns:1fr 690px;gap:22px 28px;align-items:center;flex:1;align-content:center}
+.bio .b{position:relative;padding-right:30px;font-size:24px;line-height:1.45}
+.bio .b:before{content:"";position:absolute;right:4px;top:14px;width:11px;height:11px;border-radius:50%;background:var(--g)}
+.bio .wide{grid-column:1 / -1}
+.bio .logos{display:flex;align-items:center;justify-content:center;gap:14px}
+.bio .logos img{border-radius:6px}
+/* section opener (slide 8): big cards on white */
+.opener .card{padding:26px 24px}
+.opener .card h4{font-size:34px;margin:6px 0 12px}
+.opener .card p{font-size:27px;line-height:1.5}
+.opener .ico{width:62px;height:62px;margin-bottom:8px}
+/* separator (slide 8) */
+.slide.sep{background:var(--gl)}
+.slide.sep h2{color:#fff;font-size:66px;-webkit-text-stroke:1px #1F1E1C;paint-order:stroke fill;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.slide.sep li{color:#fff;font-size:31px;font-weight:500;-webkit-text-stroke:.6px #1F1E1C;paint-order:stroke fill;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.slide.sep ul.dot li:before{background:#fff;border:2px solid #1F1E1C}
+.logo-card{position:absolute;top:44px;left:72px;background:#fff;border-radius:12px;padding:10px 16px}
+.logo-card img{width:190px;display:block}
+
+/* screen map callouts (slide 13) */
+.mapwrap{position:relative;width:900px;flex:0 0 900px}
+.mapwrap img{width:900px;display:block}
+.dotn{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--red);color:#fff;
+  font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+.legend{flex:1;list-style:none}
+.legend li{font-size:20px;line-height:1.3;margin:7px 0;display:flex;gap:10px;align-items:center}
+.legend li b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center}
+
+/* diagram (slide 9) */
+.dg{display:grid;grid-template-columns:1fr 56px 1.25fr 56px 1fr;grid-template-rows:auto 46px auto;align-items:center;margin-top:6px}
+.node{background:#fff;border:2px solid var(--g);border-radius:14px;padding:12px 16px;text-align:center}
+.node.main{border-color:var(--gdd);background:var(--gt)}
+.node h4{font-size:24px;font-weight:800;color:var(--gdd);margin-bottom:2px}
+.node p{font-size:19px;line-height:1.4}
+.arr{font-size:40px;color:var(--gd);text-align:center;font-weight:800}
+.ico{width:46px;height:46px;display:block;margin:0 auto 4px}
+
+/* loop (slide 6) */
+.loop{position:relative;width:560px;height:430px;flex:0 0 560px}
+.loop .ring{position:absolute;left:105px;top:40px;width:350px;height:350px;border-radius:50%;border:5px dashed var(--gl)}
+.loop .ctr{position:absolute;left:190px;top:165px;width:180px;text-align:center;font-size:24px;font-weight:800;color:var(--gdd);line-height:1.3}
+.loop .st{position:absolute;width:190px;background:#fff;border:2.5px solid var(--gd);border-radius:30px;padding:8px 10px;text-align:center;font-size:22px;font-weight:700;color:var(--ink)}
+
+/* tools (slide 10) */
+.tools{display:flex;gap:14px}
+.tool{flex:1;text-align:center;background:var(--gt);border:1.5px solid var(--line);border-radius:12px;padding:16px 8px}
+.tool p{font-size:20px;line-height:1.35;font-weight:500}
+
+/* folders (slide 24) */
+.tree{font-size:21px;line-height:1.65;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 18px}
+.tree .fd:before{content:"";display:inline-block;width:20px;height:15px;background:#E9C46A;border-radius:2px 2px 3px 3px;margin-left:8px;vertical-align:-1px}
+.tree .fl{padding-right:28px;color:var(--muted)}
+.tree .fl2{padding-right:56px;color:var(--muted)}
+
+/* markdown panes (slide 26) */
+.pane{flex:1;border-radius:12px;padding:16px 20px;border:1.5px solid var(--line)}
+.pane.raw{background:#2E2D2A;color:#EDEDED;font-size:23px;line-height:1.7;white-space:pre-line}
+.pane.out h3{font-size:28px;color:var(--gdd);font-weight:800;margin-bottom:6px}
+.pane.out li{font-size:22px}
+
+/* exercise grid (slide 29) */
+.exg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.ex{background:#fff;border:1.5px solid var(--line);border-top:5px solid var(--g);border-radius:10px;padding:16px 16px;font-size:25px;font-weight:700;color:var(--ink);line-height:1.35;min-height:128px}
+.ex b{display:block;color:var(--gd);font-size:19px}
+.ex.own{border-top-color:var(--red)}
+
+/* break (slide 23) */
+.brk{font-size:96px;font-weight:800;color:var(--gdd);letter-spacing:2px}
+.brk-btn{font-family:inherit;font-size:24px;font-weight:700;color:#fff;background:var(--gd);border:0;border-radius:30px;padding:12px 34px;cursor:pointer}
+
+/* ================= MECHANICS (from the deck engine) ================= */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#2E2D2A;overflow:hidden;font-family:'Heebo',Arial,sans-serif}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+/* flex:0 0 1280px keeps the deck from shrinking on narrow windows */
+#deck{width:1280px;height:720px;flex:0 0 1280px;position:relative;transform-origin:center center;
+  overflow:hidden;background:var(--paper);box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.slide{position:absolute;inset:0;padding:44px 72px;display:none;flex-direction:column;
+  background:var(--paper);color:var(--ink);overflow:hidden}
+.slide.on{display:flex}
+.slide.tight{padding:30px 60px}
+.mid{justify-content:center;text-align:center;align-items:center}
+.fill{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center}
+.f{opacity:0;transform:translateY(9px);transition:opacity .3s ease,transform .3s ease}
+.f.vis{opacity:1;transform:none}
+[data-with]{opacity:0;transition:opacity .3s ease}
+[data-with].vis{opacity:1}
+#bar{position:fixed;bottom:0;right:0;height:4px;background:var(--g);transition:width .25s ease;z-index:9}
+#num{position:fixed;bottom:14px;left:20px;color:#8d8b86;font-size:13px;letter-spacing:1px;z-index:9}
+#help{position:fixed;bottom:14px;right:20px;color:#75736e;font-size:12px;z-index:9}
+
+/* ================= FROM THE ARIEL DECK ================= */
+.road{display:flex;gap:12px;align-items:stretch}
+.stop{flex:1;background:#fff;border:1.5px solid var(--line);border-top:7px solid var(--g);border-radius:12px;padding:14px 16px;min-height:170px}
+.stop.now{border-top-color:var(--red);background:var(--gt)}
+.stop .d{font-size:20px;font-weight:800;color:var(--red)}
+.stop h4{font-size:26px;font-weight:800;color:var(--gdd);margin:2px 0 6px;line-height:1.25}
+.stop p{font-size:21px;line-height:1.4}
+.mapbox{display:flex;gap:28px;flex:1;min-height:0;align-items:center}
+.app{direction:ltr;flex:0 0 700px;height:450px;border:2px solid #cfcac2;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);font-family:'Segoe UI',Arial,sans-serif}
+.app .top{display:flex;gap:6px;align-items:center;padding:8px 12px;background:#F4F3F0;border-bottom:1px solid #e4e1db;font-size:15px}
+.app .tab{padding:3px 12px;border-radius:14px;color:#666}
+.app .tab.on{background:#fff;border:1.5px solid #cfcac2;color:#222;font-weight:700}
+.app .row{flex:1;display:flex;min-height:0}
+.app .side{flex:0 0 190px;background:#F7F6F3;border-right:1px solid #e4e1db;padding:12px 10px;display:flex;flex-direction:column;gap:7px;font-size:15px}
+.app .side .it{background:#fff;border-radius:8px;padding:5px 9px;display:flex;align-items:center;gap:6px}
+.app .side .ln{height:8px;border-radius:4px;background:#e4e1db;margin:3px 8px}
+.app .main{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:16px}
+.app .hello{flex:1;display:flex;align-items:center;justify-content:center;color:#bbb;font-size:22px}
+.app .box{border:2px solid #cfcac2;border-radius:18px;padding:10px 14px;color:#999;font-size:15px}
+.app .under{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:12.5px;color:#444}
+.app .chip{border:1.5px solid #cfcac2;border-radius:12px;padding:2px 7px;background:#fff;white-space:nowrap}
+.app .sp{flex:1}
+.app .pl{width:28px;height:28px;border-radius:50%;border:1.5px solid #bbb;display:inline-grid;place-items:center;font-size:19px;color:#333}
+.bd{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font-size:13px;font-weight:800;line-height:1;direction:rtl}
+.lg{flex:1;list-style:none}
+.lg li{font-size:21px;line-height:1.3;margin:8px 0;display:flex;gap:10px;align-items:center}
+.lg li .bd{width:30px;height:30px;font-size:15px}
+.chainx{display:flex;gap:12px;align-items:stretch}
+.chainx .lk{flex:1;background:var(--gt);border:1.5px solid var(--line);border-radius:12px;padding:16px 16px;min-height:170px}
+.chainx .lk b{display:block;font-size:19px;color:var(--gd);letter-spacing:1px;margin-bottom:4px}
+.chainx .lk p{font-size:23px;line-height:1.4}
+.chainx .ar{align-self:center;font-size:32px;color:var(--g);font-weight:800}
+.mem{display:flex;gap:18px;align-items:stretch}
+.mem .card{padding:20px 22px}
+.mem .card .k{font-size:18px;font-weight:800;color:var(--red);letter-spacing:1px}
+.c-goal{color:#2E7D32;font-weight:700} .c-ctx{color:#1F4E8C;font-weight:700} .c-lim{color:var(--red);font-weight:700} .c-done{color:#7A4A95;font-weight:700}
+.tagrow{display:flex;gap:12px;margin-bottom:12px}
+.tagrow span{font-size:20px;font-weight:800;border-radius:20px;padding:4px 16px;color:#fff}
+.qrside{flex:0 0 250px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.qrside img{width:230px;border:1.5px solid var(--line);border-radius:12px;padding:8px;background:#fff}
+.qrside .u{direction:ltr;font-size:14px;color:var(--muted);text-align:center;line-height:1.3}
+.qrside .w{background:var(--gd);color:#fff;border-radius:10px;padding:6px 14px;font-size:22px;font-weight:800;text-align:center;width:100%}
+.sens{display:flex;gap:20px;align-items:stretch}
+.sens .card{padding:14px 20px}
+.sens .card h4{font-size:26px;margin-bottom:6px}
+.sens ul.dot li{font-size:21px;margin:7px 0;line-height:1.4;padding-right:24px}
+.sens ul.dot li:before{top:12px}
+.moeq{margin-top:12px;background:var(--gt);border-right:7px solid var(--gd);border-radius:10px;padding:10px 20px;font-size:22px;line-height:1.45}
+.priv{display:flex;gap:26px;align-items:stretch;flex:1;min-height:0}
+.priv .rows{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.priv .rw{display:flex;gap:14px;align-items:baseline;background:#fff;border:1.5px solid var(--line);border-right:7px solid var(--g);border-radius:10px;padding:18px 18px}
+.priv .rw b{flex:0 0 170px;font-size:22px;color:var(--gdd)}
+.priv .rw span.t{font-size:25px;line-height:1.4}
+.sw{flex:0 0 360px;align-self:center;direction:ltr;border:2px solid #cfcac2;border-radius:14px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.08);font-family:'Segoe UI',Arial,sans-serif;overflow:hidden}
+.sw .p{background:#F4F3F0;border-bottom:1px solid #e4e1db;padding:9px 14px;font-size:15px;color:#555}
+.sw .r{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;font-size:18px;color:#222}
+.sw .tg{width:52px;height:28px;border-radius:14px;background:#cfcac2;position:relative;flex:none}
+.sw .tg:after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff}
+.sw .n{padding:0 16px 14px;font-size:13px;color:#888}
+.bio .ph{grid-column:2;grid-row:1 / span 2;justify-self:center;width:600px;height:auto;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.tracks{display:flex;gap:18px;align-items:stretch}
+.tracks .card{flex:1;padding:14px 18px}
+.tracks .card h4{font-size:25px;margin-bottom:6px}
+.tracks .card p{font-size:21px;line-height:1.4}
+
+/* ================= from the Haifa deck (base) ================= */
+.road5 .stop{min-height:240px;padding:16px 16px}
+.road5 .stop h4{font-size:27px}
+.road5 .stop p{font-size:22px}
+.brw{direction:ltr;width:470px;flex:none;height:420px;border:2px solid #cfcac2;border-radius:14px;overflow:hidden;background:#fff;
+  box-shadow:0 10px 30px rgba(0,0,0,.08);font-family:'Segoe UI',Arial,sans-serif;display:flex;flex-direction:column}
+.brw .url{background:#F4F3F0;border-bottom:1px solid #e4e1db;padding:8px 12px;font-size:15px;color:#555;display:flex;gap:8px;align-items:center}
+.brw .url .addr{flex:1;background:#fff;border:1px solid #ddd;border-radius:14px;padding:3px 12px}
+.brw .row{flex:1;display:flex;min-height:0}
+.brw .pg{flex:1;padding:14px;display:flex;flex-direction:column;gap:12px}
+.brw .res .t{height:11px;background:#9db8e8;border-radius:4px;width:82%;margin-bottom:7px}
+.brw .res .l{height:7px;background:#e4e1db;border-radius:4px;margin:5px 0}
+.brw .pnl{flex:0 0 200px;border-left:1px solid #e4e1db;background:#FAF9F6;padding:10px;display:flex;flex-direction:column;gap:8px;
+  direction:rtl;font-family:'Heebo',Arial,sans-serif}
+.brw .pnl .h{font-size:16px;font-weight:800;color:var(--gdd)}
+.brw .pnl .bub{font-size:15px;padding:7px 10px}
+.brw .pnl .log div{font-size:14px}
+.iia{display:flex;gap:26px;flex:1;min-height:0;align-items:stretch}
+.iia ol.nums{flex:1.1}
+.iia ol.nums li{font-size:24px;margin:10px 0;padding-right:50px;line-height:1.35}
+.iia ol.nums li:before{width:34px;height:34px;font-size:18px;top:0}
+.iia .side{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.numstrip{display:flex;gap:10px}
+.numstrip div{flex:1;background:var(--gt);border:1.5px solid var(--line);border-radius:10px;padding:8px 8px;text-align:center}
+.numstrip b{display:block;font-size:28px;color:var(--gdd);font-weight:800;line-height:1.2}
+.numstrip span{font-size:16px;line-height:1.3;display:block}
+.dbs{list-style:none}
+.dbs li{font-size:22px;line-height:1.35;margin:6px 0;padding-right:22px;position:relative}
+.dbs li:before{content:"";position:absolute;right:2px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--g)}
+.quote{background:var(--gt);border-right:7px solid var(--gd);border-radius:10px;padding:12px 18px;font-size:21px;line-height:1.45}
+.quote .src{display:block;font-size:15px;color:var(--muted);margin-top:4px}
+.big-table.slim th{padding:8px 16px}
+.big-table.slim td{padding:8px 16px}
+
+/* ================= REP (השתתפויות בנכסים), SESSION 1, 17.12.2026 ================= */
+.cmpt th{font-size:22px;padding:10px 16px}
+.cmpt td{font-size:22px;padding:10px 16px;line-height:1.4}
+.cmpt td:first-child{font-weight:700;color:var(--gdd);white-space:nowrap}
+.cmpt th.team{background:var(--gdd)}
+.cmpt td.team{background:#EAF4E0 !important;font-weight:500}
+.road3 .stop{min-height:230px;padding:18px 20px}
+.road3 .stop h4{font-size:30px}
+.road3 .stop p{font-size:24px}
+.steps4 li{font-size:25px;margin:10px 0}
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<section class="slide">
+  <div class="two" style="gap:50px">
+    <div class="tx">
+      <p class="kick">השתתפויות בנכסים<br><span style="white-space:nowrap">סדנת קלוד קוד למנהלים &middot; מפגש 1 מתוך 3</span></p>
+      <h1>מצ'אט<br>לסוכן</h1>
+      <p class="lead" style="margin-top:18px">להכיר את הכלי, לשלוט בו, <span class="r">ולצאת עם תוצר ראשון</span></p>
+      <p style="margin-top:34px;font-size:24px">תום הגלעדי &middot; <span style="color:var(--muted)">יום חמישי, 17.12.2026</span></p>
+    </div>
+    <div class="im"><img src="assets/logo.png" alt="הלוגו של תום הגלעדי" style="width:440px"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>קצת עליי</h2>
+  <div class="bio">
+    <p class="b f" style="grid-column:1;grid-row:1">מרצה, מנחה ויועץ בהטמעת בינה מלאכותית במערכת החינוך, באקדמיה ובארגונים.</p>
+    <img class="ph" src="assets/bio-community-fb.jpg" alt="קבוצת הפייסבוק בינה מלאכותית בחינוך ובאקדמיה">
+    <p class="b f" style="grid-column:1;grid-row:2">מלווה עסקים בעבודה עם סוכני בינה מלאכותית, <span class="r">ומנהל בעצמו את העסק שלו עם סוכנים.</span></p>
+    <p class="b f" id="b3" style="grid-column:1;grid-row:3">איש חינוך כבר עשרים שנה, מגיש את הפודקאסט "דיבורי בינה", ומחבר יחד עם פרופ' אמנון גלסנר את הספר "אהבת למידה וחדוות גילוי".</p>
+    <div class="logos" data-with="b3" style="grid-column:2;grid-row:3">
+      <img src="assets/bio-podcast.jpg" alt="הפודקאסט דיבורי בינה" style="height:170px">
+      <img src="assets/bio-book.png" alt="הספר אהבת למידה וחדוות גילוי" style="height:195px">
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag on">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>שלושה מפגשים, מסלול אחד</h2>
+  <div class="road road3" style="margin-top:8px">
+    <div class="stop now f"><span class="d">הערב &middot; 17.12</span><h4>מצ'אט לסוכן</h4><p>מכירים את הכלי, שולטים בו, ויוצאים עם תוצר ראשון.</p></div>
+    <div class="stop f"><span class="d">24.12</span><h4>מהשאלות שלכם לסביבת עבודה</h4><p>קובץ הוראות, כישורים, וחיבור לכלים שאתם כבר עובדים בהם.</p></div>
+    <div class="stop f"><span class="d">31.12</span><h4>כלי שעובד, ועצמאות</h4><p>כל אחד בונה כלי למשימה שלו, ולומד להמשיך לבד.</p></div>
+  </div>
+  <p class="line-end f" style="font-size:36px;margin-top:34px">שיעור נהיגה: <span class="r">אני מלמד לנהוג.</span> כל אחד קובע לאן.</p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag on">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>שלוש שעות, ותוצר ראשון</h2>
+  <div class="road" style="margin-top:8px">
+    <div class="stop f"><span class="d">17:00</span><h4>מכירים את הכלי</h4><p>התיקייה, והשליטה. תרגול חימום קצר.</p></div>
+    <div class="stop f"><span class="d">18:20</span><h4>הפסקה</h4><p>רבע שעה.</p></div>
+    <div class="stop now f"><span class="d">18:35</span><h4>עבודת מנהל</h4><p>מנתונים לתובנות, ותוצר ראשון.</p></div>
+    <div class="stop f"><span class="d">19:45</span><h4>מראים</h4><p>מה בנינו, ומה לוקחים הביתה.</p></div>
+  </div>
+  <p class="f" style="font-size:25px;font-weight:700;color:var(--gdd);margin-top:18px">על מה עובדים? בוחרים:</p><div class="cards f" style="margin-top:8px"><div class="card tint" style="flex:1"><h4>קובץ מהעבודה שלכם</h4><p>משהו שאתם עובדים עליו ממילא.</p></div><div class="card tint" style="flex:1.4"><h4>ערכת התרגול: "מגדל אלמוג"</h4><p>בניין משרדים בדוי: כרטסת, חוזים, קריאות שירות והצעות ספקים.</p></div></div>
+  <p class="line-end f" style="font-size:30px;margin-top:16px">ויוצאים עם תוצר ראשון, <span class="r">ועם משימה אחת לנסות עד המפגש הבא.</span></p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag on">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>לפני הכול: כל אחד מראה תשובה ראשונה</h2>
+  <ol class="nums steps4">
+    <li class="f">פתחו את אפליקציית קלוד, ועברו ללשונית <span class="en">Code</span>: הסמל <span class="en" dir="ltr">&lt;/&gt;</span> בראש סרגל הצד. לידו סמל אחד או שניים נוספים, ושתי הצורות תקינות.</li>
+    <li class="f">צרו בשולחן העבודה תיקייה חדשה, בשם "סדנה".</li>
+    <li class="f">לחצו על <span class="en" dir="ltr">+ New</span>, ובחרו את התיקייה "סדנה".</li>
+    <li class="f">כתבו: <b>"שלום"</b> - וכשמופיעה תשובה, <span class="r">הרימו יד.</span></li>
+  </ol>
+  <div class="warnbox f" style="font-size:23px;padding:16px 22px;margin-top:14px"><b>לא עובד?</b> אין <span class="en">Code</span>, או מופיע "שדרוג" - נכנסתם עם חשבון אחר, או שעוד לא צורפתם לחשבון של החברה. מבקש קוד במייל - זו הכניסה הרגילה. אין אפליקציה - מתקינים עכשיו, ואני מגיע אליכם.</div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>צ'אט מסביר, סוכן עושה</h2>
+  <div class="cards" style="align-items:stretch">
+    <div class="f" style="flex:1;display:flex;flex-direction:column;gap:4px">
+      <div class="win" style="flex:1">
+        <div class="bar">צ'אט</div>
+        <div class="body">
+          <div class="bub me">סדר את הקבצים בתיקייה הזו לפי נושא, ותן לכל קובץ שם ברור.</div>
+          <div class="bub ai">בשמחה! כך עושים את זה: פתח את התיקייה, צור תיקייה לכל נושא, גרור כל קובץ למקום, ושנה שמות לפי התוכן. אם תדביק כאן את רשימת הקבצים, אציע שמות.</div>
+        </div>
+      </div>
+      <div class="illus">המחשה</div>
+    </div>
+    <div class="f" style="flex:1;display:flex;flex-direction:column;gap:4px">
+      <div class="win" style="flex:1;border-color:var(--g)">
+        <div class="bar" style="background:var(--gp)">סוכן</div>
+        <div class="body">
+          <div class="bub me">סדר את הקבצים בתיקייה הזו לפי נושא, ותן לכל קובץ שם ברור.</div>
+          <div class="log">
+            <div>קראתי 15 קבצים</div>
+            <div>הצעתי 4 תיקיות לפי נושא</div>
+            <div>יצרתי את התיקיות והעברתי את הקבצים</div>
+            <div>נתתי לכל קובץ שם ברור</div>
+            <div>שמרתי קובץ "מה עשיתי"</div>
+          </div>
+        </div>
+      </div>
+      <div class="illus">המחשה</div>
+    </div>
+  </div>
+  <p class="line-end f">ההבדל הוא בין מישהו שמסביר לכם איך לעשות משהו, לבין מישהו <span class="r">שיושב ועושה</span> אותו מולכם.</p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>מה הופך תוכנה לסוכן</h2>
+  <div class="two" style="gap:30px">
+    <div class="tx">
+      <p class="f" style="font-size:28px">סוכן מקבל <span class="g">מטרה</span>, ואז עובד בלולאה: מתכנן, פועל, בודק ומתקן.</p>
+      <p class="f" style="font-size:28px;margin-top:14px">הוא חוזר על זה עד שהעבודה גמורה, או עד שהוא <span class="r">צריך אתכם</span>.</p>
+      <div class="f" style="margin-top:22px">
+        <p style="font-size:24px;color:var(--muted)">לפי אנתרופיק: סוכן פועל בלולאה שהוא מנהל בעצמו.</p>
+        <p class="small" style="margin-top:6px">מתוך מאמר של אנתרופיק על סוכנים, אפריל 2026.</p>
+      </div>
+    </div>
+    <div class="loop">
+      <div class="ring"></div>
+      <div class="ctr">המטרה<br>שלכם</div>
+      <div class="st f" style="left:185px;top:10px">מתכנן</div>
+      <div class="st f" style="left:370px;top:195px">פועל עם כלים</div>
+      <div class="st f" style="left:185px;top:370px">בודק את התוצאה</div>
+      <div class="st f" style="left:0px;top:195px">מתקן, וחוזר</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>הסוכנים בשוק</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+    <div class="card f">
+      <h4 class="en">dots</h4>
+      <p style="font-size:16px;color:var(--muted)">אופן איי איי &middot; מ-29.9.2026</p>
+      <p>סוכנים אישיים שעובדים ברקע, כל אחד עם מחשב ודפדפן משלו, בתוך צ'אט ג'י-פי-טי.</p>
+    </div>
+    <div class="card f">
+      <h4 class="en">Codex</h4>
+      <p style="font-size:16px;color:var(--muted)">אופן איי איי</p>
+      <p>סוכן שכותב, מתקן ובודק קוד. כלול במנויי צ'אט ג'י-פי-טי.</p>
+    </div>
+    <div class="card f">
+      <h4 class="en">Grok Bot</h4>
+      <p style="font-size:16px;color:var(--muted)">אקס איי איי &middot; מ-11.8.2026</p>
+      <p>סוכנים שרצים כל הזמן על מחשב בענן, ועובדים גם באתרים בלי חיבור מסודר.</p>
+    </div>
+    <div class="card f">
+      <h4 class="en">Instinct</h4>
+      <p style="font-size:16px;color:var(--muted)">סטארט-אפ &middot; בטא בהזמנה</p>
+      <p>עוזר אישי שמסמסים או מתקשרים אליו, והוא פועל בטלפון ובמחשב.</p>
+    </div>
+    <div class="card f">
+      <h4 class="en">Tab</h4>
+      <p style="font-size:16px;color:var(--muted)">סטארט-אפ &middot; מ-6.10.2026, בטא ברשימת המתנה</p>
+      <p>עוזר אישי שכותבים לו בוואטסאפ. מתקשר, מזמין וקונה בשמכם, ורק אחרי שאישרתם.</p>
+    </div>
+    <div class="card red f">
+      <h4>
+<span class="en">Claude Duet</span>
+<span class="badge">חדש</span>
+      </h4>
+      <p style="font-size:16px;color:var(--muted)">אנתרופיק &middot; פתוח מ-10.12.2026, גם בישראל</p>
+      <p>סוכן יוזם: תדריך בוקר, הכנה לפגישות ועבודה ברקע. בחשבון צוות הוא נפתח ב-17.12, אם בעל החשבון לא חסם.</p>
+    </div>
+  </div>
+  <p class="f" style="font-size:25px;font-weight:700;text-align:center;margin-top:10px">המשותף לכולם: לא רק <span class="r">עונים</span>, אלא <span class="r">עושים</span>.</p>
+  <p class="small" style="margin-top:auto">לפי ההודעות של החברות והדיווחים עליהן. נבדק ב-7.12.2026, ושני האחרונים ב-14.12.2026.</p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>איך קלוד קוד בנוי</h2>
+  <div class="dg">
+    <div class="node f" style="grid-column:1;grid-row:1">
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><circle cx="24" cy="15" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/></svg>
+      <h4>אתם</h4><p>נותנים משימה במילים</p>
+    </div>
+    <div class="node f" style="grid-column:5;grid-row:1">
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><path d="M14 36h22a8 8 0 0 0 0-16 11 11 0 0 0-21-2 9 9 0 0 0-1 18z"/></svg>
+      <h4>המודל, "המוח"</h4><p>בשרתים של אנתרופיק. חושב ומחליט מה לעשות</p>
+    </div>
+    <div class="node main f" style="grid-column:3;grid-row:1;position:relative">
+      <span class="arr" style="position:absolute;right:-50px;top:38%">&larr;</span>
+      <span class="arr" style="position:absolute;left:-52px;top:38%">&#8644;</span>
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#3F6E1C" stroke-width="3"><rect x="6" y="9" width="36" height="30" rx="4"/><path d="M6 17h36M13 26l5 4-5 4M22 34h10"/></svg>
+      <h4>המעטפת, "הידיים"</h4><p>קלוד קוד עצמו: נותן למודל כלים, שומר על ההרשאות ומנהל את הזיכרון של השיחה</p>
+      <p class="small en">agentic harness</p>
+    </div>
+    <div class="f" style="grid-column:3;grid-row:2;text-align:center"><span class="arr">&#8645;</span></div>
+    <div class="node f" style="grid-column:2 / span 2;grid-row:3">
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><path d="M5 13h14l4 5h20v20H5z"/></svg>
+      <h4>התיקייה במחשב</h4><p>הקבצים שהוא קורא ועורך, והפקודות שהוא מריץ</p>
+    </div>
+    <div class="node f" style="grid-column:4 / span 2;grid-row:3">
+      <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><path d="M12 5h17l8 8v30H12z"/><path d="M18 21h13M18 28h13M18 35h8"/></svg>
+      <h4>קבצי ההוראות</h4><p>מה שהוא קורא בתחילת כל שיחה</p>
+    </div>
+  </div>
+  <p class="line-end f" style="font-size:28px">המודל <span class="r">חושב</span>. המעטפת <span class="r">פועלת</span>. אתם <span class="r">מחליטים</span> מה מותר.</p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>מה הוא יכול לעשות במחשב</h2>
+  <div class="tools">
+    <div class="tool f"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><path d="M12 5h17l8 8v30H12z"/><path d="M29 5v8h8"/></svg><p>לקרוא, ליצור ולערוך קבצים</p></div>
+    <div class="tool f"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/></svg><p>לחפש בתוך קבצים ותיקיות</p></div>
+    <div class="tool f"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><rect x="5" y="9" width="38" height="30" rx="4"/><path d="M12 19l6 5-6 5M22 30h12"/></svg><p>להריץ פקודות במחשב</p></div>
+    <div class="tool f"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c6 6 6 30 0 36M24 6c-6 6-6 30 0 36"/></svg><p>לחפש ולקרוא באינטרנט</p></div>
+    <div class="tool f"><svg class="ico" viewBox="0 0 48 48" fill="none" stroke="#5E9A28" stroke-width="3"><path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 9l-6 30"/></svg><p>להבין קוד ולנווט בו</p></div>
+  </div>
+  <p class="f" style="margin-top:28px;font-size:24px;color:var(--muted)">ושני מנגנוני בטיחות:</p>
+  <div class="cards" style="margin-top:8px">
+    <div class="card tint f"><h4><span class="r">הרשאות</span></h4><p>מה מותר לו לעשות בלי לשאול אתכם.</p></div>
+    <div class="card tint f"><h4><span class="r">נקודות שמירה</span></h4><p>אפשר לחזור אחורה על עריכות של קבצים.</p></div>
+  </div>
+  <p class="small" style="margin-top:auto">לפי העמוד "איך קלוד קוד עובד" בתיעוד הרשמי.</p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>מה סוכן עושה בשביל מנהל</h2>
+  <p style="font-size:24px;margin-bottom:12px">חמש תחנות, מהקובץ ועד הדוח:</p>
+  <div class="road road5">
+    <div class="stop f"><span class="d">1</span><h4>הקבצים שלכם</h4><p>קורא חוזים, דוחות וייצואים, ומסכם עם הפניה לקובץ.</p></div>
+    <div class="stop f"><span class="d">2</span><h4>נתונים</h4><p>מנקה ייצוא מהמערכת, מחשב, ומוצא מה חריג.</p></div>
+    <div class="stop f"><span class="d">3</span><h4>חוזים</h4><p>ממלא תמצית לפי הצ'ק ליסט שלכם, עם מספר הסעיף.</p></div>
+    <div class="stop f"><span class="d">4</span><h4>השוואות</h4><p>מעמיד הצעות של ספקים בטבלה אחת, על אותו בסיס.</p></div>
+    <div class="stop now f"><span class="d">5</span><h4>דוח</h4><p>בונה דוח או מצגת מהחומר שכבר יש בתיקייה.</p></div>
+  </div>
+  <p class="line-end f" style="margin-top:30px">הוא עושה את העבודה. ההחלטות, והבדיקה של כל מספר - <span class="r">שלכם.</span></p>
+</section>
+
+<section class="slide" style="justify-content:center">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>המנוי שלכם: מנוי צוות</h2>
+  <div class="cards big-cards" style="align-items:stretch;min-height:230px">
+    <div class="card tint f"><h4>קלוד קוד כלול</h4><p>בכל מושב בחשבון של החברה, בלי תוספת.</p></div>
+    <div class="card f"><h4>המכסה אישית</h4><p>חלון של 5 שעות, ותקרה שבועית. לכל אחד בנפרד, לא לכל הצוות יחד.</p></div>
+    <div class="card f"><h4>שני סוגי מושבים</h4><p>רגיל, ופרימיום עם פי 5 שימוש. נתקעים במכסה שוב ושוב? מדברים עם מי שמנהל את החשבון.</p></div>
+  </div>
+  <p class="line-end f" style="margin-top:26px">נגמרה המכסה באמצע? <span class="r">זה אישי.</span> ממשיכים יחד עם מי שיושב לידכם.</p>
+  <p class="small" style="margin-top:18px">מקור: דף המחירים ומרכז העזרה של קלוד. נבדק ב-14.12.2026.</p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag on">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>אבטחה ופרטיות: מנוי פרטי מול מנוי צוות</h2>
+  <table class="cmpt">
+    <thead><tr><th style="width:20%"></th><th style="width:38%">מנוי פרטי (<span class="en">Pro, Max</span>)</th><th class="team">מנוי צוות (<span class="en">Team</span>) - שלכם</th></tr></thead>
+    <tbody>
+      <tr class="f"><td>התנאים</td><td>תנאי שימוש לצרכן</td><td class="team">תנאים מסחריים, של ארגון</td></tr>
+      <tr class="f"><td>אימון המודלים</td><td>לפי בחירה: מתג בהגדרות הפרטיות</td><td class="team"><span class="r">לא משמש לאימון</span>, אלא אם החברה בחרה אחרת</td></tr>
+      <tr class="f"><td>כמה זמן נשמר</td><td>אימון כבוי: 30 יום. אימון דלוק: עד 5 שנים</td><td class="team">30 יום</td></tr>
+      <tr class="f"><td>מי מנהל</td><td>אתם, לבד</td><td class="team">בעלי החשבון בחברה: מי בפנים, ואילו יכולות פתוחות</td></tr>
+    </tbody>
+  </table>
+  <p class="line-end f" style="font-size:26px;margin-top:16px">"לא לאימון" הוא <span class="r">לא</span> "לא נשלח". גם בחשבון צוות, מה שקלוד קורא יוצא מהמחשב.</p>
+  <p class="small" style="margin-top:auto">מקורות: עמוד השימוש בנתונים בתיעוד של אנתרופיק, ומרכז העזרה. מנוי צוות נבדק ב-14.12.2026, מנוי פרטי ב-29.11.2026.</p>
+</section>
+
+<section class="slide" style="justify-content:center">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag on">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>ומה עם מידע רגיש?</h2>
+  <div class="sens">
+    <div class="card f" style="flex:1">
+      <h4>מה קורה בפועל</h4>
+      <ul class="dot">
+        <li>קלוד קורא קבצים <b>לפי הצורך</b>, לא את כל התיקייה בבת אחת. מה שהוא קורא נשלח לאנתרופיק, מוצפן בדרך.</li>
+        <li>הוא רואה את התיקייה שבחרתם. יציאה ממנה דורשת אישור. אבל <span class="r">פקודה שאישרתם</span> יכולה לגעת בכל מה שהמשתמש שלכם במחשב נוגע בו.</li>
+        <li>קובץ או אתר ממקור חיצוני יכולים להכיל <b>הוראות מוסתרות</b> לקלוד.</li>
+      </ul>
+    </div>
+    <div class="card red f" style="flex:1">
+      <h4>מה עושים</h4>
+      <ul class="dot">
+        <li>תיקייה נפרדת לכל נושא, <b>רק עם הקבצים שצריך.</b></li>
+        <li>בלי <b>מספרי זהות, פרטי חשבון בנק וסיסמאות</b> - לא בקבצים, ולא בצ'אט.</li>
+        <li>פרטים אישיים של דיירים ושל עובדים: <span class="r">לפי מדיניות אבטחת המידע של החברה.</span> לא בטוחים - שואלים קודם.</li>
+        <li>קוראים מה קלוד מבקש לעשות, <span class="r">לפני</span> שמאשרים.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide tight">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2 style="margin-bottom:6px">מפה של המסך</h2>
+  <p class="small" style="margin-bottom:10px">זו מפה, לא צילום, לפי הגרסה מ-10.12.2026. המסך משתנה מגרסה לגרסה ומחשבון לחשבון. אצל חלקכם סרגל הצד בצד שמאל.</p>
+  <div class="mapbox">
+    <div class="app" aria-hidden="true">
+      <div class="row">
+        <div class="main">
+          <div class="hello"></div>
+          <div class="box" style="padding:9px 13px 7px">
+            <div>Describe a task or ask a question <span class="bd f" data-step="5">5</span></div>
+            <div style="display:flex;align-items:center;gap:6px;margin-top:14px"><span style="font-size:22px;line-height:1;color:#333">+</span><span class="bd f" data-step="6">6</span><span class="sp"></span><svg width="13" height="17" viewBox="0 0 13 17" fill="none" stroke="#555" stroke-width="1.4"><rect x="4" y="1" width="5" height="9" rx="2.5"/><path d="M1.5 8a5 5 0 0 0 10 0M6.5 13v3"/></svg></div>
+          </div>
+          <div class="under"><span class="chip">סדנה &#9662;</span><span class="bd f" data-step="4">4</span><span class="chip">Local &#9662;</span><span class="sp"></span><span class="chip">Opus 5.5 &nbsp;Medium &#9662;</span><span class="bd f" data-step="7">7</span></div>
+        </div>
+        <div class="side" style="border-right:0;border-left:1px solid #e4e1db">
+          <div style="display:flex;align-items:center;gap:5px"><span class="tab" style="padding:3px 9px 0"><svg width="17" height="15" viewBox="0 0 17 15" fill="none" stroke="#666" stroke-width="1.4" stroke-linejoin="round"><path d="M2 2h13v8H8l-3.5 3v-3H2z"/></svg></span><span class="tab on" style="padding:2px 8px">&lt;/&gt;</span><span class="bd f" data-step="1">1</span></div>
+          <div class="it">+ New <span class="bd f" data-step="2">2</span></div>
+          <div class="it">Search</div>
+          <div class="it">Scheduled</div>
+          <div class="it">Plugins</div>
+          <div style="font-size:13px;color:#888;margin-top:4px">Today <span class="bd f" data-step="3">3</span></div>
+          <div class="ln"></div><div class="ln" style="margin-right:40px"></div>
+          <div style="margin-top:auto;display:flex;align-items:center;gap:6px;font-size:13px;color:#555;border-top:1px solid #e4e1db;padding-top:8px"><span style="font-size:17px;line-height:1">&#9711;</span><span class="bd f" data-step="8">8</span><span class="sp"></span><span dir="rtl">השם שלכם</span></div>
+        </div>
+      </div>
+    </div>
+    <ul class="lg">
+      <li class="f" data-step="1"><span class="bd">1</span>הלשוניות. <span class="en">Code</span> היא הסמל <span class="en" dir="ltr">&lt;/&gt;</span></li>
+      <li class="f" data-step="2"><span class="bd">2</span>סשן חדש</li>
+      <li class="f" data-step="3"><span class="bd">3</span>הסשנים שלכם</li>
+      <li class="f" data-step="4"><span class="bd">4</span>התיקייה שעובדים בה</li>
+      <li class="f" data-step="5"><span class="bd">5</span>תיבת הכתיבה</li>
+      <li class="f" data-step="6"><span class="bd">6</span>הפלוס: צירוף קבצים, ומצב ההרשאה</li>
+      <li class="f" data-step="7"><span class="bd">7</span>המודל ורמת המאמץ</li>
+      <li class="f" data-step="8"><span class="bd">8</span>טבעת השימוש</li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>שתי לשוניות</h2>
+  <div class="two">
+    <div class="tx">
+      <div class="card f" style="margin-bottom:14px">
+        <h4 class="en">Claude</h4>
+        <p>העוזר הכללי: שיחה, מסמכים ומצגות, חיבור לאפליקציות, וגם עבודה על תיקייה במחשב.</p>
+        <p class="small" style="margin-top:4px">בחלק מהחשבונות היא מופיעה כשתי לשוניות:
+<span class="en">Chat, Cowork</span>
+        </p>
+      </div>
+      <div class="card tint f" style="border-color:var(--g)">
+        <h4 class="en">Code</h4>
+        <p>קלוד קוד: סוכן שעובד בתוך תיקיית פרויקט. קורא, יוצר ועורך קבצים, מריץ פקודות ובונה כלים. <span class="g">זו הלשונית שלנו הערב.</span></p>
+        <p class="small" style="margin-top:4px">בראש סרגל הצד היא הסמל <span class="en" dir="ltr">&lt;/&gt;</span>, ליד בועת השיחה.</p>
+      </div>
+    </div>
+    <div class="im"><img src="assets/crop-sidebar.png" class="shot" alt="ראש סרגל הצד: שני סמלי הלשוניות, בועת שיחה והסימן של קוד, ומתחתם סשן חדש, חיפוש ופריטים נוספים" style="width:372px"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>סשן חדש, ובחירת תיקייה</h2>
+  <div class="chainx" style="margin-top:10px">
+    <div class="lk f"><b>01</b><p><span class="en" dir="ltr">+ New</span>, או <span class="en">Ctrl+N</span></p></div>
+    <span class="ar">&larr;</span>
+    <div class="lk f"><b>02</b><p>מתחת לתיבה: כפתור התיקייה, ואז <span class="en">Open a folder</span></p></div>
+    <span class="ar">&larr;</span>
+    <div class="lk f"><b>03</b><p>ליד התיקייה כתוב <span class="en">Local</span>. לא משנים</p></div>
+    <span class="ar">&larr;</span>
+    <div class="lk f"><b>04</b><p>כל סשן <span class="r">זוכר את התיקייה שלו</span></p></div>
+  </div>
+  <p class="line-end f" style="margin-top:34px">תיקייה אחת <span class="r">לכל נושא.</span></p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>למה תיקיות מסודרות</h2>
+  <div class="two" style="align-items:flex-start">
+    <div class="tx">
+      <ul class="dot">
+        <li class="f" style="font-size:24px">קלוד רואה <span class="r">תיקייה אחת</span>: זו שבחרתם, וכל מה שמתחתיה.</li>
+        <li class="f" style="font-size:24px">צר וממוקד עדיף: תיקייה לכל נושא, ולא "כל המסמכים שלי".</li>
+        <li class="f" style="font-size:24px">שמות קבצים ברורים: הוא מוצא מהר יותר ומבין טוב יותר.</li>
+        <li class="f" style="font-size:24px">בתיקייה נשמרות גם ההוראות לקלוד. על זה במפגש הבא.</li>
+      </ul>
+    </div>
+    <div class="im" style="flex-direction:row;align-items:flex-start;gap:14px">
+      <div style="flex:1">
+        <p class="small" style="text-align:center;color:var(--red);font-weight:700">כל המסמכים בתיקייה אחת</p>
+        <div class="tree">
+          <div class="fd">המסמכים שלי</div>
+          <div class="fl">סופי סופי 2</div>
+          <div class="fl">מסמך1</div>
+          <div class="fl">חדש (3)</div>
+          <div class="fl">ללא שם</div>
+          <div class="fl">...ועוד 400</div>
+        </div>
+      </div>
+      <div style="flex:1">
+        <p class="small" style="text-align:center;color:var(--gd);font-weight:700">תיקייה לכל נושא</p>
+        <div class="tree">
+          <div class="fd">מגדל אלמוג</div>
+          <div class="fd fl">חוזים</div>
+          <div class="fl2">חוזה שכירות - קומה 3</div>
+          <div class="fd fl">כספים</div>
+          <div class="fl2">כרטסת לקוחות 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>בחירת מודל</h2>
+  <div class="two">
+    <div class="tx">
+      <table>
+        <thead><tr><th style="width:34%">המודל</th><th>למה הוא טוב, לפי אנתרופיק</th></tr></thead>
+        <tbody>
+          <tr class="f hl">
+            <td class="en">Opus 5.5</td>
+            <td>עבודה ארוכה ומורכבת. ברירת המחדל, <span class="r">וההמלצה לערב</span>.</td>
+          </tr>
+          <tr class="f">
+            <td class="en">Fable 5.2</td>
+            <td>החשיבה התובענית ביותר. במושב רגיל: רק בתשלום נוסף.</td>
+          </tr>
+          <tr class="f">
+            <td class="en">Sonnet 5.5</td>
+            <td>השילוב הטוב ביותר של מהירות וחוכמה.</td>
+          </tr>
+          <tr class="f">
+            <td class="en">Haiku 5.5</td>
+            <td>משימות פשוטות ומהירות.</td>
+          </tr>
+        </tbody>
+      </table>
+      <ul class="dot" style="margin-top:12px">
+        <li class="f" style="font-size:22px">אפשר להחליף מודל באמצע שיחה.</li>
+        <li class="f" style="font-size:22px">
+<span class="en">Fast mode</span>
+          בתחתית התפריט: <span class="r">לא לגעת</span>. הוא עולה כסף נוסף.</li>
+      </ul>
+    </div>
+    <div class="im" style="flex:0 0 330px"><img src="assets/crop-model-menu.png" class="shot" alt="תפריט המודל: Opus 5.5, Fable 5.2, Sonnet 5.5, Haiku 5.5, רמת מאמץ, ומצב מהיר" style="width:320px"></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>רמת מאמץ</h2>
+  <div class="two">
+    <div class="tx">
+      <p class="f" style="font-size:24px">מתוך התפריט עצמו: "ככל שהמאמץ גבוה יותר, התשובה <span class="g">יסודית</span> יותר, אבל לוקחת יותר זמן ושורפת את המכסה <span class="r">מהר יותר</span>."</p>
+      <ul class="dot" style="margin-top:10px">
+        <li class="f" style="font-size:23px">חמש רמות:
+<span class="en">Low, Medium, High, Extra, Max</span>
+        </li>
+        <li class="f" style="font-size:23px">הבינוני מסומן "מומלץ", והוא ברירת המחדל.</li>
+        <li class="f" style="font-size:23px">ליד המקסימום כתוב שהוא צורך פי 3.5 ויותר. הוא גם לא תמיד טוב יותר: לפעמים הוא חושב <span class="r">יותר מדי</span>.</li>
+        <li class="f" style="font-size:23px">
+<span class="en">Ultracode</span>
+          מפרק משימה גדולה בין כמה סוכנים במקביל. לא הערב.</li>
+      </ul>
+    </div>
+    <div class="im" style="flex:0 0 470px"><img src="assets/crop-effort-menu.png" class="shot" alt="תפריט רמת המאמץ: Low, Medium מומלץ, High, Extra, Max, ומתג Ultracode" style="width:460px"></div>
+  </div>
+</section>
+
+<section class="slide" style="justify-content:center">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>כמה נשאר: טבעת השימוש ומד ההקשר</h2>
+  <div class="cards big-cards" style="align-items:stretch;min-height:250px">
+    <div class="card f" style="flex:1 1 45%"><h4>טבעת השימוש</h4><p>בתחתית סרגל הצד, ליד השם שלכם. לחיצה עליה מראה כמה נשאר. חלון של 5 שעות מההודעה הראשונה, ותקרה שבועית - לכל אחד בנפרד. אחרי שהמגבלה נגמרת, החלפת מודל לא עוזרת: מחכים שהחלון יתחדש.</p></div>
+    <div class="card f" style="flex:1 1 45%"><h4>מד ההקשר</h4><p>מתאפס בכל סשן חדש. כשהוא מתמלא, קלוד מסכם לבד וממשיך.</p></div>
+  </div>
+  <p class="line-end f">בסדנה: ברירת המחדל, מאמץ בינוני. הטבעת מתקרבת לסוף? <span class="r">עוברים ל-<span class="en">Sonnet 5.5</span>.</span></p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag on">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>צירוף קבצים</h2>
+  <img src="assets/crop-prompt.png" class="shot" alt="תיבת הכתיבה: הפלוס בפינה התחתונה, והמיקרופון בפינה שמולו" style="width:760px;align-self:center">
+  <div class="cards big-cards" style="margin-top:34px;flex:1;max-height:250px;align-items:stretch">
+    <div class="card f"><h4>כפתור הפלוס</h4><p><span class="en">Add files or photos</span>: תמונות, קובצי פי-די-אף וקבצים אחרים מהמחשב.</p></div>
+    <div class="card f"><h4>גרירה</h4><p>גררו קובץ לתוך תיבת ההקלדה.</p></div>
+    <div class="card f"><h4>אזכור
+<span class="en">@</span>
+      </h4><p>הקלידו את הסימן ואת שם הקובץ, לקובץ שכבר נמצא בתיקייה.</p></div>
+  </div>
+  <p class="line-end f" style="font-size:33px;margin-top:30px">צירוף מביא קובץ <span class="r">מבחוץ</span>. אזכור מפנה לקובץ שכבר <span class="r">בתיקייה</span>.</p>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag on">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>מי מחליט: מצבי ההרשאה</h2>
+  <div class="two" style="align-items:flex-start">
+    <div class="tx">
+      <table>
+        <thead><tr><th style="width:36%">המצב</th><th>מה קורה</th></tr></thead>
+        <tbody>
+          <tr class="f">
+            <td class="en">Manual</td>
+            <td>שואל אתכם לפני כל שינוי בקובץ, ולפני כל פקודה.</td>
+          </tr>
+          <tr class="f" id="pm2">
+            <td class="en">Accept edits</td>
+            <td>יוצר, משנה, מעתיק ומוחק קבצים בתוך התיקייה בלי לשאול. לפני העברה או שינוי שם של קובץ, מחוץ לתיקייה, או לפני פקודה כמו התקנת תוכנה, הוא עוצר ושואל.</td>
+          </tr>
+          <tr class="f">
+            <td class="en">Plan</td>
+            <td>קורא ומתכנן. לא משנה כלום עד שמאשרים.</td>
+          </tr>
+          <tr class="f hl">
+            <td class="en">Auto</td>
+            <td>פועל לבד, עם בדיקות בטיחות ברקע. ברירת המחדל לסשן חדש. <span class="r">ובכל זאת, בדקו את המצב לפני ההודעה הראשונה.</span></td>
+          </tr>
+          <tr class="f">
+            <td class="en">Bypass permissions</td>
+            <td>בלי שום שאלה. מוסתר כברירת מחדל, ולא נוגעים בו.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="small" data-with="pm2" style="margin-top:8px;font-size:19px">"פקודה" היא פעולה שקלוד מריץ במחשב עצמו, מעבר לכתיבה בתוך קובץ: למשל להעביר קבצים בין תיקיות, להתקין תוכנה או להריץ סקריפט.</p>
+    </div>
+    <div class="im" style="flex:0 0 360px;gap:16px">
+      <div class="prompt f" style="font-size:21px"><span class="lb">איך מחליפים</span>לחצו על הפלוס שבתיבת הכתיבה, ואז <span class="en">Permission mode</span>. או
+<span class="en">Ctrl+Shift+M</span>
+      </div>
+      <div class="prompt f" style="font-size:21px;border-right-color:var(--red)"><span class="lb" style="color:var(--red)">ההמלצה</span>התחילו משימה חדשה ב-
+<span class="en">Plan</span>
+        , קראו את התוכנית, ורק אז בצעו.</div>
+      <div class="prompt f" style="font-size:21px;border-right-color:#1F4E8C"><span class="lb" style="color:#1F4E8C">תצוגת השינויים</span>רואים מה הסוכן שינה, קובץ אחרי קובץ. במצב הידני מאשרים כל שינוי מראש.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag on">תרגול</span></div>
+  <h2>מתחילים: קלוד מחלץ את הערכה</h2>
+  <div style="display:flex;gap:22px;flex:1;min-height:0">
+    <div style="flex:1;min-width:0">
+      <ol class="nums">
+        <li class="f" style="font-size:24px;margin:9px 0">פתחו במחשב את אתר הסדנה (הכתובת מתחת לברקוד), ובחרו <b>דף התרגול</b> של מפגש 1.</li>
+        <li class="f" style="font-size:24px;margin:9px 0">הורידו את ערכת התרגול מהדף, <b>בלי לפתוח אותה.</b></li>
+        <li class="f" style="font-size:24px;margin:9px 0">חזרו לסשן שפתחתם על התיקייה "סדנה". הבקשה הראשונה: <b>קלוד מחלץ את הערכה לתיקייה</b> (הנוסח בדף).</li>
+        <li class="f" style="font-size:24px;margin:9px 0">הוא מבקש אישור? קוראים, ומאשרים. כשהקבצים שם, <span class="r">הרימו יד.</span></li>
+      </ol>
+      <div class="warnbox f" style="font-size:22px;padding:14px 20px;margin-top:10px"><b>לא עובד?</b> קלוד לא מוצא את הקובץ - אמרו לו איפה שמרתם אותו, או גררו אותו לתיקייה "סדנה" ובקשו שוב.</div>
+    </div>
+    <div class="qrside f"><img src="assets/qr-guide.png" alt="ברקוד לאתר חומרי הסדנה"><span class="u">tomhagiladi.github.io/<br>rep-claude-code</span><div class="w">האתר והערכה</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag on">תרגול</span></div>
+  <p class="kick">תרגול 1 &middot; <span style="color:var(--red)">כ-10 דקות</span></p>
+  <h2>חימום: מה יש בתיקייה?</h2>
+  <div class="prompt f"><span class="lb">הדביקו</span>"עבור על התיקייה הזו ועל כל תיקיות המשנה שלה, והכן לי טבלה: שם הקובץ, מה יש בו בשורה אחת, ולמה הוא יכול לשמש. <span class="r">אל תשנה שום קובץ.</span>"</div>
+  <div class="prompt f" style="margin-top:12px"><span class="lb">ואז</span>"פתח את קובץ קריאות השירות, וספר לי בשלושה משפטים מה יש בו."</div>
+  <div class="cards" style="margin-top:16px">
+    <div class="card tint f"><h4 class="okline">הצלחתם אם</h4><p>מופיעה טבלה עם שורה לכל קובץ, ושלושה משפטים על קריאות השירות.</p></div>
+    <div class="card f"><h4>סיימתם מוקדם?</h4><p>"מה שלושת הדברים הכי חריגים בקריאות השירות?"</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag on">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>עוצרים וחוזרים אחורה</h2>
+  <div class="cards big-cards" style="align-items:stretch;min-height:230px">
+    <div class="card f">
+      <h4>עצירה</h4>
+      <p>כפתור העצירה, או
+<span class="en">Esc</span>
+      </p>
+    </div>
+    <div class="card f">
+      <h4>תיקון כיוון</h4>
+      <p>בלי לעצור: כתבו הודעה ולחצו
+<span class="en">Enter</span>
+      </p>
+    </div>
+    <div class="card f" style="flex:1.5">
+      <h4>חזרה אחורה</h4>
+      <p>בתפריט של הודעה:
+<span class="en">Rewind to here</span>
+        . או
+<span class="en">Esc</span>
+        פעמיים כשהתיבה ריקה. בחרו מה להחזיר: את הקבצים, את השיחה או את שניהם.</p>
+    </div>
+  </div>
+  <div class="warnbox f" style="margin-top:24px;font-size:27px">
+    <b>מה לא חוזר:</b> קבצים ששונו רק בהרצת פקודה, כמו העברה בין תיקיות. וגם פעולות בחוץ, כמו מייל שנשלח.
+  </div>
+  <p class="small" style="margin-top:auto">מקור: עמוד נקודות השמירה בתיעוד של אנתרופיק, נבדק ב-14.12.2026.</p>
+</section>
+
+<section class="slide mid">
+  <h2 style="font-size:56px">הפסקה של 15 דקות</h2>
+  <div class="brk" id="brkClock">15:00</div>
+  <p id="brkBack" data-prefix="חוזרים ב-" style="font-size:30px;min-height:46px;color:var(--ink)"></p>
+  <button type="button" class="brk-btn" id="brkBtn">התחלת ההפסקה</button>
+</section>
+
+<section class="slide" style="justify-content:center">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag on">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>איך מבקשים מסוכן</h2>
+  <div class="tagrow f"><span style="background:#2E7D32">מטרה</span><span style="background:#1F4E8C">הקשר</span><span style="background:var(--red)">גבולות</span><span style="background:#7A4A95">מתי זה מוכן</span></div>
+  <div class="prompt f" style="font-size:27px;line-height:1.6"><span class="lb">דוגמה</span>"<span class="c-goal">אני רוצה שתכין טבלה של החובות הפתוחים לפי שוכר, כדי שאדע למי לפנות השבוע.</span> <span class="c-ctx">הקבצים שרלוונטיים: כרטסת הלקוחות.</span> <span class="c-lim">אל תשנה: את קובץ המקור. ואל תמציא מספרים - ליד כל סכום, האסמכתאות שהוא מבוסס עליהן.</span> <span class="c-done">תדע שזה מוכן כשיש שורה לכל שוכר: כמה חויב, כמה שילם, וכמה פתוח.</span> לפני שאתה מתחיל, שאל אותי שאלות."</div>
+  <ul class="dot" style="margin-top:12px">
+    <li class="f" style="font-size:28px">ובסוף: <span class="r">בדקו</span>. גם סוכן טועה, ובביטחון מלא.</li>
+  </ul>
+</section>
+
+<section class="slide" style="justify-content:center">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag on">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>מנתונים לתובנות, עם סוכן</h2>
+  <div class="cards big-cards" style="align-items:stretch;min-height:220px">
+    <div class="card tint f"><h4>מה הסוכן עושה</h4><p>קורא את הייצוא, מנקה, מחשב, ושומר טבלה או דוח בתיקייה.</p></div>
+    <div class="card red f"><h4>מה אתם עושים</h4><p>בודקים שלושה מספרים מול המקור, לפני שמשתמשים בדוח.</p></div>
+  </div>
+  <p class="line-end f" style="margin-top:26px;font-size:34px">כל מספר שהבינה נותנת הוא <span class="r">הנחה</span> - עד שבדקתם אותו מול המקור.</p>
+  <div class="prompt f" style="margin-top:26px;font-size:28px;border-right-color:var(--red)"><span class="lb" style="color:var(--red)">השאלה ששווה לשאול תמיד</span>"איך הגעת למספר הזה? <b>הראה לי את השורות.</b>"</div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag on">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>מהמערכות שלכם לקלוד: דרך קבצים</h2>
+  <div class="chainx" style="margin-top:10px">
+    <div class="lk f"><b>01</b><p>מייצאים מהמערכת: אקסל, או פי-די-אף</p></div>
+    <span class="ar">&larr;</span>
+    <div class="lk f"><b>02</b><p>שמים בתיקייה של הנושא</p></div>
+    <span class="ar">&larr;</span>
+    <div class="lk f"><b>03</b><p>קלוד קורא, מנקה ומנתח</p></div>
+    <span class="ar">&larr;</span>
+    <div class="lk f"><b>04</b><p>התוצר חוזר אליכם: <span class="r">טבלה, דוח או מצגת</span></p></div>
+  </div>
+  <div class="cards" style="margin-top:30px;align-items:stretch">
+    <div class="card tint f"><h4>מה זה אומר</h4><p>קלוד לא נכנס למערכות של החברה, ולא כותב אליהן. הוא עובד על העותק שנתתם לו.</p></div>
+    <div class="card f"><h4>ובהמשך</h4><p>חיבור ישיר לכלים שאתם כבר עובדים בהם. על זה במפגש הבא.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag on">תרגול</span></div>
+  <p class="kick">תרגול 2 &middot; <span style="color:var(--red)">כ-20 דקות</span></p>
+  <h2 style="margin-bottom:10px">מנתונים לתובנות, במצב תכנון</h2>
+  <div style="display:flex;gap:26px;flex:1;min-height:0">
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <ol class="nums">
+        <li class="f" style="font-size:22px;margin:6px 0">עברו למצב <span class="en">Plan</span>, והדביקו את הבקשה משקופית 28 (הנוסח בדף).</li>
+        <li class="f" style="font-size:22px;margin:6px 0">ענו על השאלות שלו, קראו את התוכנית, ורק אז אשרו.</li>
+        <li class="f" style="font-size:22px;margin:6px 0">קיבלתם טבלה? בחרו שלושה סכומים, <span class="r">ובדקו אותם מול הכרטסת.</span></li>
+      </ol>
+      <div class="cards">
+        <div class="card tint f"><h4 class="okline">הצלחתם אם</h4><p style="font-size:21px">יש שורה לכל שוכר, ושלושת הסכומים שבדקתם נכונים.</p></div>
+        <div class="card f"><h4>סיימתם מוקדם?</h4><p style="font-size:20px">"מה לא מסתדר בכרטסת הזו? חפש תשלומים כפולים, שמות שנכתבו בשתי צורות, וקבלות בלי חשבונית."</p></div>
+      </div>
+    </div>
+    <div class="qrside f"><img src="assets/qr-guide.png" alt="ברקוד לאתר חומרי הסדנה"><span class="u">tomhagiladi.github.io/<br>rep-claude-code</span><div class="w">תרגול 2</div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag on">עבודת מנהל</span><span class="ag">תרגול</span></div>
+  <h2>תמצית חוזה: קלוד קורא ראשון</h2>
+  <div class="two" style="align-items:stretch;gap:28px">
+    <div class="tx">
+      <ol class="nums">
+        <li class="f" style="font-size:25px;margin:13px 0">שמים בתיקייה את החוזה, ואת הצ'ק ליסט של התמצית.</li>
+        <li class="f" style="font-size:25px;margin:13px 0">קלוד ממלא את התמצית, <span class="r">ומספר הסעיף ליד כל שדה.</span></li>
+        <li class="f" style="font-size:25px;margin:13px 0">שדה שלא מופיע בחוזה: כתוב "לא נמצא". בלי ניחושים.</li>
+        <li class="f" style="font-size:25px;margin:13px 0">אתם פותחים את הסעיפים הכספיים, ובודקים מול החוזה.</li>
+      </ol>
+    </div>
+    <div style="flex:0 0 400px;display:flex;flex-direction:column;gap:14px;justify-content:center">
+      <div class="card tint f" style="flex:none"><h4>איפה הוא טועה</h4><p style="font-size:21px">עליית מחיר שמסתתרת בסעיף קטן. אופציה, ומועד ההודעה עליה. חוזה סרוק כתמונה.</p></div>
+      <div class="card red f" style="flex:none"><h4 style="font-size:24px">זה לא ייעוץ משפטי</h4><p style="font-size:20px">קלוד קורא ראשון. את המילה האחרונה אומרים מי שאחראים על החוזה.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag on">תרגול</span></div>
+  <p class="kick">תרגול 3 &middot; <span style="color:var(--red)">כ-35 דקות</span></p>
+  <h2 style="margin-bottom:8px">תוצר ראשון: בוחרים מסלול אחד</h2>
+  <div style="display:flex;gap:22px;flex:1;min-height:0">
+    <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+      <p style="font-size:21px">על הערכה, או על קובץ מהעבודה שלכם. כל הבקשות בדף. מתחילים ב-<span class="en">Plan</span>.</p>
+      <div class="tracks">
+        <div class="card tint f"><h4>א. תמצית חוזה</h4><p>חוזה אחד מהערכה, והצ'ק ליסט.</p><p style="font-size:18px;margin-top:6px"><b class="okline">הצלחתם אם:</b> ליד כל שדה יש מספר סעיף, ובדקתם את הכספיים.</p></div>
+        <div class="card tint f"><h4>ב. קריאות שירות</h4><p>דוח של עמוד אחד על נובמבר.</p><p style="font-size:18px;margin-top:6px"><b class="okline">הצלחתם אם:</b> כל טענה בדוח עם מספר, ובדקתם אחד מהם.</p></div>
+        <div class="card tint f"><h4>ג. הצעות ספקים</h4><p>שלוש הצעות ניקיון, בטבלה אחת.</p><p style="font-size:18px;margin-top:6px"><b class="okline">הצלחתם אם:</b> ההנחות של קלוד כתובות, ולא חבויות.</p></div>
+      </div>
+      <div class="prompt f" style="font-size:20px;border-right-color:#7A4A95"><span class="lb" style="color:#7A4A95">בונוס</span>"הכן מהתוצר דף אחד להנהלה: שלוש שורות על מה שמצאנו, ומה אני מציע לעשות. <span class="r">רק מה שיש לו מקור מוצג כעובדה.</span>"</div>
+    </div>
+    <div class="qrside f"><img src="assets/qr-guide.png" alt="ברקוד לאתר חומרי הסדנה"><span class="u">tomhagiladi.github.io/<br>rep-claude-code</span><div class="w">תרגול 3</div></div>
+  </div>
+</section>
+
+<section class="slide tight">
+  <div class="agenda"><span class="ag">פתיחה</span><span class="ag">הכלי</span><span class="ag">שליטה וביטחון</span><span class="ag">עבודת מנהל</span><span class="ag on">תרגול</span></div>
+  <h2>כשמשהו לא עובד</h2>
+  <table class="big-table slim">
+    <thead><tr><th style="width:38%">מה קורה</th><th>מה עושים</th></tr></thead>
+    <tbody>
+      <tr class="f"><td>הוא לא רואה את הקובץ</td><td>בדקו שבחרתם את התיקייה הנכונה.</td></tr>
+      <tr class="f"><td>קופצת שאלת אישור</td><td>קראו מה הוא מבקש לעשות, ואשרו או סרבו.</td></tr>
+      <tr class="f">
+        <td>הגעתם למגבלת השימוש</td>
+        <td>חכו שהחלון יתחדש, ובינתיים עבדו עם מי שיושב לידכם. בכרטיס שמופיע אפשר לסמן המשך אוטומטי.</td>
+      </tr>
+      <tr class="f"><td>הוא לא מצליח לשמור קובץ אקסל</td><td>הקובץ פתוח אצלכם באקסל. סגרו אותו, ובקשו שוב.</td></tr>
+      <tr class="f"><td>הוא הלך לכיוון לא נכון</td><td>עצרו, תקנו במילים, או חזרו אחורה.</td></tr>
+      <tr class="f"><td>נמאס להקליד</td><td>לחצו על המיקרופון שבתיבת ההקלדה, ודברו. הוא מבין עברית.</td></tr>
+    </tbody>
+  </table>
+  <p class="f" style="margin-top:16px;font-size:24px">ועוד: הרימו יד, ואני מגיע.</p>
+</section>
+
+<section class="slide mid">
+  <h2 style="font-size:56px">מראים מה בנינו</h2>
+  <p class="f" style="font-size:32px;margin-top:12px">שניים-שלושה מתנדבים, <span class="r">דקה לכל אחד</span>, על המסך:</p>
+  <div class="cards big-cards" style="margin-top:26px;width:100%;align-items:stretch;min-height:220px">
+    <div class="card f"><h4 style="font-size:32px">מה בניתם?</h4><p style="font-size:26px">פותחים את התוצר, ומראים.</p></div>
+    <div class="card f"><h4 style="font-size:32px">איך ביקשתם?</h4><p style="font-size:26px">הבקשה, ומה תיקנתם בדרך.</p></div>
+    <div class="card f"><h4 style="font-size:32px">מה הפתיע?</h4><p style="font-size:26px">לטובה, או לרעה.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <h2>מה לוקחים, ומה עד 24.12</h2>
+  <div style="display:flex;gap:30px;flex:1;min-height:0;align-items:center">
+    <ol class="nums" style="flex:1.2">
+      <li class="f" style="font-size:29px;margin:13px 0">תיקייה אחת לכל נושא.</li>
+      <li class="f" style="font-size:29px;margin:13px 0">קודם <span class="en">Plan</span>, אחר כך ביצוע.</li>
+      <li class="f" style="font-size:29px;margin:13px 0">דוגמה קטנה קודם.</li>
+      <li class="f" style="font-size:29px;margin:13px 0"><span class="en">Esc</span> וחזרה אחורה - אבל לא על הכול.</li>
+      <li class="f" style="font-size:29px;margin:13px 0"><span class="r">כל מספר - בודקים מול המקור.</span></li>
+    </ol>
+    <div class="card red f" style="flex:1"><h4>עד 24.12</h4><p>נסו משימה אחת אמיתית מהעבודה, ורשמו איפה נתקעתם. מהשאלות שלכם נבנה את המפגש.</p><p style="margin-top:10px"><b>בפעם הבאה:</b> קובץ הוראות, כישורים (<span class="en">Skills</span>), וחיבור לכלים שלכם.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="two" style="gap:60px">
+    <div class="tx" style="text-align:center">
+      <img src="assets/logo.png" alt="הלוגו של תום הגלעדי" style="width:380px">
+      <h1 style="margin-top:26px">תודה</h1>
+      <p class="lead" style="margin-top:8px">תום הגלעדי</p>
+    </div>
+    <div class="im"><img src="assets/qr-guide.png" alt="ברקוד לדף ההנחיות לתרגול" style="width:420px"></div>
+  </div>
+</section>
+</div></div>
+<div id="bar"></div><div id="num"></div>
+<div id="help">חץ שמאלה: קדימה &middot; חץ ימינה: אחורה &middot; מסך מלא:
+<span class="en">F</span>
+</div>
+
+<script>
+(function(){
+  const deck=document.getElementById('deck'), slides=[...deck.querySelectorAll('.slide')];
+  const bar=document.getElementById('bar'), num=document.getElementById('num');
+  let si=0, fi=0, lockHash=false;
+  function frags(){
+    const fs=[...slides[si].querySelectorAll('.f')];
+    if(!fs.some(f=>f.dataset.step)) return fs.map(f=>[f]);
+    const m=new Map(); fs.forEach(f=>{ const k=+(f.dataset.step||0); if(!m.has(k)) m.set(k,[]); m.get(k).push(f); });
+    return [...m.keys()].sort((a,b)=>a-b).map(k=>m.get(k));
+  }
+  function render(){
+    slides.forEach((s,i)=>s.classList.toggle('on', i===si));
+    frags().forEach((g,i)=>g.forEach(f=>f.classList.toggle('vis', i<fi)));
+    // elements that appear together with another fragment (map dots follow their legend line)
+    deck.querySelectorAll('[data-with]').forEach(el=>{
+      const t=document.getElementById(el.dataset.with);
+      el.classList.toggle('vis', !!t && t.classList.contains('vis'));
+    });
+    bar.style.width=((si+1)/slides.length*100)+'%';
+    num.textContent=(si+1)+' / '+slides.length;
+    lockHash=true; location.hash=(si+1); setTimeout(()=>{lockHash=false;},0);
+  }
+  function next(){ if(fi<frags().length){ fi++; } else if(si<slides.length-1){ si++; fi=0; } render(); }
+  function prev(){ if(fi>0){ fi--; } else if(si>0){ si--; fi=frags().length; } render(); }
+  function goto(n){ si=Math.max(0,Math.min(slides.length-1,n)); fi=frags().length; render(); }
+  // Hebrew deck reads right-to-left: LEFT = forward, RIGHT = back (Tom, 3.10.2026)
+  document.addEventListener('keydown', e=>{
+    switch(e.key){
+      case 'ArrowLeft': case 'PageDown': case ' ': case 'Enter': e.preventDefault(); next(); break;
+      case 'ArrowRight': case 'PageUp': case 'Backspace': e.preventDefault(); prev(); break;
+      case 'ArrowDown': e.preventDefault(); goto(si+1); break;
+      case 'ArrowUp': e.preventDefault(); goto(si-1); break;
+      case 'Home': e.preventDefault(); goto(0); break;
+      case 'End': e.preventDefault(); goto(slides.length-1); break;
+      case 'f': case 'F': document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); break;
+    }
+  });
+  deck.addEventListener('click', e=>{ if(e.target.closest('button')) return; next(); });
+  addEventListener('hashchange', ()=>{ if(lockHash) return; const n=parseInt(location.hash.slice(1)); if(n>=1&&n<=slides.length){ si=n-1; fi=0; render(); } });
+  function fit(){ deck.style.transform='scale('+Math.min(innerWidth/1280, innerHeight/720)+')'; }
+  addEventListener('resize', fit); fit();
+  const start=parseInt(location.hash.slice(1)); if(start>=1&&start<=slides.length){ si=start-1; }
+  render();
+
+  // break slide: 15-minute countdown; the button click never advances the slide
+  const btn=document.getElementById('brkBtn'), clock=document.getElementById('brkClock'), back=document.getElementById('brkBack');
+  let timer=null;
+  btn.addEventListener('click', e=>{
+    e.stopPropagation();
+    const end=Date.now()+15*60*1000, t=new Date(end);
+    back.textContent=back.dataset.prefix+String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+    clearInterval(timer);
+    timer=setInterval(()=>{
+      const left=Math.max(0, Math.round((end-Date.now())/1000));
+      clock.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+      if(!left) clearInterval(timer);
+    }, 250);
+  });
+})();
+</script>
+</body>
+</html>
