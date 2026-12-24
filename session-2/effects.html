@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מילון פקודות למצגות בקוד - השתתפויות בנכסים</title>
+<meta name="description" content="23 ביטויים שמוסיפים לבקשה ממצגת בקובץ HTML, עם הדגמה חיה והסבר במילים פשוטות.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16181B;--graphite:#24282D;--steel:#3A3F45;--slate:#565C64;--silver:#B4B8BD;--mist:#ECEEF0;
+  --paper:#FFFFFF;--line:#D3D6DA;--lit:#FFC857;
+  --font:"Noto Sans Hebrew","Segoe UI",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);font-size:19.5px;line-height:1.7;color:var(--ink);background:var(--mist)}
+.wrap{max-width:1080px;margin-inline:auto;padding-inline:28px}
+a{color:var(--ink);text-underline-offset:3px}
+a:hover{color:var(--steel)}
+.en{direction:ltr;unicode-bidi:isolate}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;top:-100%;right:0;background:var(--ink);color:#fff;padding:.75rem 1.5rem;font-weight:700;z-index:200;text-decoration:none}
+.skip-link:focus{top:0;outline:3px solid var(--lit);outline-offset:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.hero a:focus-visible,footer a:focus-visible{outline-color:var(--lit)}
+
+/* the two logos, on white, the way both were drawn */
+.brands{background:var(--paper);border-bottom:1px solid var(--line)}
+.brands .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
+.brands img{display:block;height:78px;width:auto}
+.brands img.tom{height:52px}
+
+/* hero: graphite, the title in two weights like the wordmark, and the building */
+.hero{background:linear-gradient(150deg,var(--steel) 0%,var(--graphite) 48%,var(--ink) 100%);color:#fff;overflow:hidden;position:relative}
+.hero .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-block:44px 0}
+.hero-tx{padding-bottom:44px;max-width:660px}
+.eyebrow{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:.14em;color:var(--lit)}
+h1{margin:0;font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.01em}
+h1 .thin{display:block;font-weight:200;color:var(--silver)}
+h1 .heavy{display:block;font-weight:900;color:#fff}
+.lede{margin:22px 0 0;font-size:21px;font-weight:400;color:#fff;max-width:30em}
+.by{margin:10px 0 0;font-size:17px;color:var(--silver)}
+.now{margin:24px 0 0;padding:18px 20px;background:rgba(255,255,255,.07);border:1px solid var(--steel);border-inline-start:6px solid var(--lit)}
+.now p{margin:0 0 12px;font-size:19px;color:#fff}
+.now p b{color:var(--lit)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;font-size:18px;font-weight:600;text-decoration:none;border:2px solid var(--lit)}
+.btn.main{background:var(--lit);color:var(--ink)}
+.btn.main:hover{background:#fff;border-color:#fff;color:var(--ink)}
+.btn.alt{color:#fff}
+.btn.alt:hover{color:var(--lit)}
+
+.tower{display:flex;direction:ltr;align-items:flex-end;flex:none;margin-bottom:-2px}
+.face{display:grid;gap:6px;padding:8px 8px 0}
+.face i{display:block;background:linear-gradient(165deg,#D4D7DB,#8D9299)}
+.face i.on{background:var(--lit);box-shadow:0 0 14px rgba(255,200,87,.55)}
+.front{grid-template-columns:repeat(6,26px);background:#6F747B;transform:skewY(7deg);transform-origin:right bottom}
+.front i{height:24px}
+.side{grid-template-columns:repeat(3,17px);background:#4B5057;transform:skewY(-16deg);transform-origin:left bottom}
+.side i{height:24px;background:linear-gradient(165deg,#A4A8AE,#6A6F76)}
+
+/* in-page nav */
+.local{background:var(--ink)}
+.local ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
+.local a{display:block;padding:12px 14px;min-height:48px;color:#fff;text-decoration:none;font-size:17px;font-weight:600}
+.local a:hover{color:var(--lit)}
+.local a:focus-visible{outline-color:var(--lit)}
+
+main{padding-block:56px 72px}
+section{margin-bottom:64px}
+h2{margin:0 0 22px;font-size:clamp(30px,4.4vw,44px);line-height:1.12;font-weight:900;letter-spacing:-.01em}
+h2 .thin{font-weight:200;color:var(--slate)}
+.intro{margin:-10px 0 26px;color:var(--slate);max-width:38em}
+
+/* the route: three floors */
+.floors{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.floor{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--paper);border:1px solid var(--line);
+  border-inline-start:8px solid var(--silver);padding:22px 26px}
+.floor.next{border-inline-start-color:var(--ink)}
+.floor.done{border-inline-start-color:var(--slate)}
+.lvl{font-size:64px;font-weight:200;line-height:1;color:var(--slate);direction:ltr;min-width:1.5em;text-align:center}
+.floor.next .lvl{font-weight:900;color:var(--ink)}
+.when{margin:0;font-size:16px;font-weight:600;color:var(--slate)}
+.floor h3{margin:2px 0 4px;font-size:27px;line-height:1.2;font-weight:900}
+.floor p.tx{margin:0}
+.chip{display:inline-block;margin-top:10px;padding:3px 12px;font-size:15px;font-weight:600;border:1.5px solid var(--slate);color:var(--slate);background:var(--paper)}
+.floor.next .chip{background:var(--ink);border-color:var(--ink);color:var(--lit)}
+.floor.done .chip{background:var(--mist)}
+.wins{display:grid;grid-template-columns:repeat(4,18px);gap:5px;direction:ltr}
+.wins i{display:block;height:20px;border:1.5px solid var(--silver);background:var(--mist)}
+.wins i.on{background:var(--lit);border-color:var(--ink)}
+.go{display:inline-block;margin-top:12px;margin-inline-start:12px;font-weight:600}
+
+/* checklist */
+.checks{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:10px}
+.checks li{counter-increment:c;position:relative;background:var(--paper);border:1px solid var(--line);padding:16px 76px 16px 22px}
+.checks a,footer a{display:inline-block;padding-block:10px}
+.checks li::before{content:counter(c,decimal-leading-zero);position:absolute;right:22px;top:12px;font-size:30px;font-weight:200;color:var(--slate);direction:ltr}
+
+/* material cards */
+.mats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mats>li:last-child:nth-child(odd){grid-column:1/-1}
+.mat{display:flex;flex-direction:column;gap:8px;height:100%;min-height:44px;padding:24px 26px;background:var(--paper);color:var(--ink);text-decoration:none;
+  border:1px solid var(--line);border-top:6px solid var(--ink);transition:transform .15s ease,box-shadow .15s ease}
+.mat:hover{color:var(--ink);transform:translateY(-3px);box-shadow:0 8px 22px rgba(22,24,27,.12)}
+.mat:hover .act{background:var(--steel)}
+.mat:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.mat.new{border-top-color:var(--lit)}
+.mat .top{display:flex;align-items:center;gap:12px}
+.mat svg{width:38px;height:38px;flex:none;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mat .mt{font-size:26px;font-weight:900;line-height:1.2}
+.mat .tag{font-size:15px;font-weight:600;background:var(--lit);color:var(--ink);padding:1px 10px;margin-inline-start:auto}
+.mat .md{font-size:18px;color:var(--slate);line-height:1.55}
+.mat .act{align-self:flex-start;margin-top:auto;padding:9px 22px;font-size:18px;font-weight:600;background:var(--ink);color:var(--lit)}
+.sec-when{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:.08em;color:var(--slate)}
+.pending{margin:0;padding:18px 22px;background:var(--paper);border:1px dashed var(--slate);color:var(--slate)}
+
+.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tools a{display:block;height:100%;min-height:44px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--ink);text-decoration:none}
+.tools a:hover{border-top-color:var(--slate)}
+.tools b{display:block;font-size:21px;font-weight:900}
+.tools span{display:block;font-size:17px;color:var(--slate)}
+
+footer{background:var(--ink);color:var(--silver);padding-block:44px 54px;font-size:16px}
+footer a{color:#fff}
+footer a:hover{color:var(--lit)}
+footer .who{margin:0 0 6px;font-size:19px;color:#fff;font-weight:600}
+.accessibility-statement{margin-top:28px;padding:20px 24px;border:1px solid var(--slate);max-width:700px}
+.accessibility-statement h2{font-size:21px;margin:0 0 8px;color:#fff}
+.accessibility-statement p{margin:0 0 8px}
+
+@media (max-width:1024px){
+  .hero .wrap{gap:24px}
+  .front{grid-template-columns:repeat(5,22px)}.front i:nth-child(6n){display:none}
+}
+@media (max-width:768px){
+  body{font-size:17px}
+  .hero .wrap{flex-direction:column;align-items:flex-start;padding-block:40px 0}
+  .hero-tx{padding-bottom:28px}
+  .tower{align-self:flex-end;transform:scale(.8);transform-origin:left bottom}
+  .floor{grid-template-columns:auto 1fr;gap:16px;padding:18px}
+  .wins{display:none}
+  .lvl{font-size:46px}
+  .mats,.tools{grid-template-columns:1fr}
+  .btn{flex:1 1 100%;justify-content:center}
+  .brands img{height:48px}.brands img.tom{height:40px}
+}
+@media (max-width:480px){
+  .wrap{padding-inline:18px}
+  .tower{display:none}
+  .hero-tx{padding-bottom:40px}
+  .checks li{padding:54px 18px 16px}
+  .brands img{height:38px}.brands img.tom{height:32px}
+  .local a{padding:12px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
+}
+
+/* the glossary page, on top of the hub's own styles */
+html{scroll-padding-top:20px}
+.wrap{max-width:1240px}
+.hero .wrap{align-items:center;padding-block:0;gap:20px}
+.hero-tx{padding-block:44px;flex:0 1 560px}
+.hero h1{font-size:clamp(38px,5vw,64px)}
+.pic{flex:1 1 480px;min-width:0;align-self:stretch;min-height:400px;position:relative}
+.pic canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero .btns{margin-top:26px}
+button{font-family:inherit}
+.btn{cursor:pointer;background:none}
+.btn:hover{border-color:#fff}
+.local .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#motion{min-height:44px;padding:6px 16px;font-size:16px;font-weight:600;color:#fff;background:none;border:1.5px solid var(--silver);cursor:pointer}
+#motion:hover{color:var(--lit);border-color:var(--lit)}
+#motion:focus-visible{outline-color:var(--lit)}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fx{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);min-width:0}
+.fx.wide{grid-column:span 2}
+.fx.on{outline:4px solid var(--lit);outline-offset:-1px}
+.stage{position:relative;aspect-ratio:16/9;background:var(--graphite);overflow:hidden}
+.wide .stage{aspect-ratio:auto;height:0;min-height:100%;flex:1}
+.fx.wide{flex-direction:row}
+.wide .stage{height:auto;min-height:300px;flex:1 1 55%}
+.wide .tx{flex:1 1 45%}
+.stage canvas{display:block;width:100%;height:100%}
+canvas[data-demo=physics]{cursor:grab;touch-action:pan-y}
+.ctl{position:absolute;bottom:10px;inset-inline-start:10px;min-height:44px;padding:6px 16px;font-size:16px;font-weight:600;background:var(--lit);color:var(--ink);border:0;cursor:pointer}
+label.ctl{inset-inline:10px;display:flex;align-items:center;gap:12px;background:var(--ink);color:#fff;cursor:default}
+label.ctl input{flex:1;min-width:0;height:32px;accent-color:var(--lit)}
+.stage :focus-visible{outline:3px solid #fff;outline-offset:2px}
+.game{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+.game p{margin:0;color:#fff;font-size:16px;text-align:center}
+.lights{display:grid;grid-template-columns:repeat(6,44px);gap:6px;direction:ltr}
+.lights button{height:44px;padding:0;border:0;background:linear-gradient(165deg,#8D9299,#5A6067);cursor:pointer}
+.lights button[aria-pressed=true]{background:var(--lit)}
+.tx{display:flex;flex-direction:column;padding:18px 20px 20px;min-width:0;flex:1}
+.fx h3{margin:0;font-size:23px;font-weight:900;line-height:1.25}
+.term{margin:2px 0 8px;font-size:16px;color:var(--slate);text-align:right;overflow-wrap:anywhere}
+.tx p:not(.term){margin:0 0 16px;font-size:18px;line-height:1.6}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.acts button,.build button{min-height:46px;padding:8px 18px;font-size:17px;font-weight:600;border:2px solid var(--ink);cursor:pointer}
+.add,.build .go-copy{background:var(--ink);color:var(--lit)}
+.add:hover,.build .go-copy:hover{background:var(--steel)}
+.add[aria-pressed=true]{background:var(--lit);color:var(--ink)}
+.cp,.build .clear{background:none;color:var(--ink)}
+.cp:hover,.build .clear:hover{background:var(--mist)}
+.note{margin:-34px 0 40px;color:var(--slate);font-size:18px}
+.build{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--lit);padding:28px 30px 30px;scroll-margin-top:20px}
+.build p{margin:0 0 14px;max-width:44em}
+.build textarea{display:block;width:100%;min-height:230px;padding:16px 18px;font:inherit;font-size:19px;color:var(--ink);background:#fff;border:1.5px solid var(--slate);resize:vertical}
+.build textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.build .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.build #hint{min-height:1.7em;margin:12px 0 0;font-weight:600}
+#bar{position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--ink);color:#fff;border-top:4px solid var(--lit)}
+#bar[hidden]{display:none}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px}
+#bar p{margin:0;font-weight:600}
+#bar a{display:inline-flex;align-items:center;min-height:46px;padding:8px 22px;background:var(--lit);color:var(--ink);font-weight:600;text-decoration:none}
+#bar a:focus-visible{outline-color:#fff}
+body.picked footer{padding-bottom:130px}
+@media (max-width:1024px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid>li:last-child:nth-child(odd):not(.wide){grid-column:1/-1}
+  #audience .grid>li:last-child{grid-column:auto}
+  .pic{min-height:340px;flex-basis:300px}
+}
+@media (max-width:768px){
+  .hero .wrap{align-items:stretch;padding-block:0}
+  .hero-tx{padding-block:34px 0;flex:none}
+  .pic{flex:none;min-height:0;height:260px;width:100%}
+  .note{margin-top:-24px}
+}
+@media (max-width:640px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .fx.wide{grid-column:auto;flex-direction:column}
+  .wide .stage{flex:none;padding-block:22px}
+  .lights{grid-template-columns:repeat(6,minmax(0,44px))}
+  .build{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
+
+<header>
+  <div class="brands">
+    <div class="wrap">
+      <img src="../assets/rep-logo.png" alt="השתתפויות בנכסים, REP - ניהול נדל&quot;ן עסקי" width="1224" height="524">
+      <img class="tom" src="../assets/tom-logo.png" alt="תום הגלעדי - הלוגו">
+    </div>
+  </div>
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-tx">
+        <h1><span class="thin">מילון פקודות</span><span class="heavy">למצגות בקוד</span></h1>
+        <p class="lede">מעתיקים ביטוי ומוסיפים אותו לבקשה "תכין לי מצגת בקובץ <span class="en" lang="en">HTML</span>". כדאי לבחור שניים או שלושה ביטויים, ולכתוב באיזה שקף כל אחד יופיע ומה הוא אמור להסביר.</p>
+        <div class="btns">
+          <a class="btn main" href="#world">ל-23 הפקודות</a>
+          <a class="btn alt" href="../index.html#s2">חזרה לאתר הסדנה</a>
+        </div>
+      </div>
+      <div class="pic"><canvas data-demo="hero" aria-hidden="true"></canvas></div>
+    </div>
+  </div>
+  <nav class="local" aria-label="ניווט בדף">
+    <div class="wrap">
+      <ul><li><a href="#world">עולם שנכנסים אליו</a></li><li><a href="#light">אור וחומר</a></li><li><a href="#explain">תוכן שמסביר את עצמו</a></li><li><a href="#audience">הקהל משתתף</a></li><li><a href="#hall">שיעבוד גם באולם</a></li><li><a href="#build">הבקשה שלכם</a></li></ul>
+      <button type="button" id="motion">עצירת התנועה</button>
+    </div>
+  </nav>
+</header>
+
+<main id="main-content">
+<div class="wrap">
+
+  <section id="world" aria-labelledby="h-world">
+    <h2 id="h-world">עולם שנכנסים אליו</h2>
+    <ul class="grid">
+      <li class="fx" id="fx-scene">
+        <div class="stage"><canvas data-demo="scene" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>סצנה תלת־ממדית עם WebGL</h3>
+          <p class="term" lang="en" dir="ltr">3D scene, WebGL, Three.js</p>
+          <p>במקום תמונה שטוחה מקבלים עולם עם עומק, שאפשר להסתובב בתוכו, כמו במשחק מחשב.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="סצנה תלת־ממדית עם WebGL (3D scene, WebGL, Three.js)" aria-pressed="false" aria-label="הוספה לבקשה: סצנה תלת־ממדית עם WebGL">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="סצנה תלת־ממדית עם WebGL (3D scene, WebGL, Three.js)" aria-label="העתקה: סצנה תלת־ממדית עם WebGL">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-camera">
+        <div class="stage"><canvas data-demo="camera" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>מסע מצלמה רציף בין השקפים</h3>
+          <p class="term" lang="en" dir="ltr">continuous camera path</p>
+          <p>השקפים לא מתחלפים. המצלמה טסה ממקום למקום באותו עולם, כמו רחפן שמצלם סרט.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="מסע מצלמה רציף בין השקפים (continuous camera path)" aria-pressed="false" aria-label="הוספה לבקשה: מסע מצלמה רציף בין השקפים">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="מסע מצלמה רציף בין השקפים (continuous camera path)" aria-label="העתקה: מסע מצלמה רציף בין השקפים">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-zoom">
+        <div class="stage"><canvas data-demo="zoom" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>קנבס אינסופי עם זום</h3>
+          <p class="term" lang="en" dir="ltr">infinite zoomable canvas</p>
+          <p>כל התוכן פרוס על משטח אחד ענק. מתקרבים לפרט ומתרחקים כדי לראות את התמונה המלאה.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="קנבס אינסופי עם זום (infinite zoomable canvas)" aria-pressed="false" aria-label="הוספה לבקשה: קנבס אינסופי עם זום">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="קנבס אינסופי עם זום (infinite zoomable canvas)" aria-label="העתקה: קנבס אינסופי עם זום">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-parallax">
+        <div class="stage"><canvas data-demo="parallax" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>אפקט פרלקסה</h3>
+          <p class="term" lang="en" dir="ltr">parallax</p>
+          <p>הרקע זז לאט והחזית זזה מהר, וזה יוצר תחושת עומק גם בלי תלת־ממד אמיתי.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="אפקט פרלקסה (parallax)" aria-pressed="false" aria-label="הוספה לבקשה: אפקט פרלקסה">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="אפקט פרלקסה (parallax)" aria-label="העתקה: אפקט פרלקסה">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-procedural">
+        <div class="stage"><canvas data-demo="procedural" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>עולם שנוצר בקוד</h3>
+          <p class="term" lang="en" dir="ltr">procedural generation</p>
+          <p>המחשב מצייר לבד נוף, יער או עיר לפי כללים, בלי תמונות מוכנות. אפשר לקבל תוצאה קצת שונה בכל פתיחה.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="עולם שנוצר בקוד (procedural generation)" aria-pressed="false" aria-label="הוספה לבקשה: עולם שנוצר בקוד">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="עולם שנוצר בקוד (procedural generation)" aria-label="העתקה: עולם שנוצר בקוד">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-physics">
+        <div class="stage"><canvas data-demo="physics" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>מנוע פיזיקה</h3>
+          <p class="term" lang="en" dir="ltr">physics engine</p>
+          <p>עצמים נופלים, מתנגשים וקופצים כמו במציאות. אפשר לתפוס אותם עם העכבר ולזרוק.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="מנוע פיזיקה (physics engine)" aria-pressed="false" aria-label="הוספה לבקשה: מנוע פיזיקה">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="מנוע פיזיקה (physics engine)" aria-label="העתקה: מנוע פיזיקה">העתקה</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section id="light" aria-labelledby="h-light">
+    <h2 id="h-light">אור וחומר</h2>
+    <ul class="grid">
+      <li class="fx" id="fx-shader">
+        <div class="stage"><canvas data-demo="shader" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>שיידרים מותאמים אישית</h3>
+          <p class="term" lang="en" dir="ltr">custom GLSL shaders</p>
+          <p>הוראות שקובעות איך נראה כל חומר על המסך: מים שזורמים, אש, ערפל או אור שעובר דרך עלה.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="שיידרים מותאמים אישית (custom GLSL shaders)" aria-pressed="false" aria-label="הוספה לבקשה: שיידרים מותאמים אישית">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="שיידרים מותאמים אישית (custom GLSL shaders)" aria-label="העתקה: שיידרים מותאמים אישית">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-cinema">
+        <div class="stage"><canvas data-demo="cinema" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>אפקטים קולנועיים</h3>
+          <p class="term" lang="en" dir="ltr">post-processing: bloom, depth of field</p>
+          <p>הילה סביב אורות ורקע מטושטש מאחורי מה שחשוב, כמו בצילום של סרט.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="אפקטים קולנועיים (post-processing: bloom, depth of field)" aria-pressed="false" aria-label="הוספה לבקשה: אפקטים קולנועיים">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="אפקטים קולנועיים (post-processing: bloom, depth of field)" aria-label="העתקה: אפקטים קולנועיים">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-particles">
+        <div class="stage"><canvas data-demo="particles" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>מערכת חלקיקים</h3>
+          <p class="term" lang="en" dir="ltr">particle system</p>
+          <p>אלפי נקודות קטנות שזזות יחד ויוצרות שלג, כוכבים, עשן או להקת ציפורים.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="מערכת חלקיקים (particle system)" aria-pressed="false" aria-label="הוספה לבקשה: מערכת חלקיקים">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="מערכת חלקיקים (particle system)" aria-label="העתקה: מערכת חלקיקים">העתקה</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section id="explain" aria-labelledby="h-explain">
+    <h2 id="h-explain">תוכן שמסביר את עצמו</h2>
+    <ul class="grid">
+      <li class="fx" id="fx-chart">
+        <div class="stage"><canvas data-demo="chart" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>גרפים מונפשים ואינטראקטיביים</h3>
+          <p class="term" lang="en" dir="ltr">animated data visualization, D3.js</p>
+          <p>המספרים גדלים וזזים מול הקהל, ואפשר ללחוץ על כל חלק בגרף כדי לראות פרטים.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="גרפים מונפשים ואינטראקטיביים (animated data visualization, D3.js)" aria-pressed="false" aria-label="הוספה לבקשה: גרפים מונפשים ואינטראקטיביים">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="גרפים מונפשים ואינטראקטיביים (animated data visualization, D3.js)" aria-label="העתקה: גרפים מונפשים ואינטראקטיביים">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-slider">
+        <div class="stage"><canvas data-demo="slider" aria-hidden="true"></canvas><label class="ctl">תפוסה<input id="occ" type="range" min="0" max="100" value="70"></label></div>
+        <div class="tx">
+          <h3>סימולציה חיה עם מחוונים</h3>
+          <p class="term" lang="en" dir="ltr">interactive simulation with sliders</p>
+          <p>מזיזים כפתור ורואים מיד מה משתנה. הקהל שואל &quot;ומה אם?&quot; והמצגת עונה.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="סימולציה חיה עם מחוונים (interactive simulation with sliders)" aria-pressed="false" aria-label="הוספה לבקשה: סימולציה חיה עם מחוונים">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="סימולציה חיה עם מחוונים (interactive simulation with sliders)" aria-label="העתקה: סימולציה חיה עם מחוונים">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-line">
+        <div class="stage"><canvas data-demo="line" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>ציור קו שנבנה בהדרגה</h3>
+          <p class="term" lang="en" dir="ltr">SVG line drawing animation</p>
+          <p>איור או תרשים מצטייר על המסך קו אחרי קו, כאילו מישהו מצייר אותו עכשיו על לוח.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="ציור קו שנבנה בהדרגה (SVG line drawing animation)" aria-pressed="false" aria-label="הוספה לבקשה: ציור קו שנבנה בהדרגה">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="ציור קו שנבנה בהדרגה (SVG line drawing animation)" aria-label="העתקה: ציור קו שנבנה בהדרגה">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-reveal">
+        <div class="stage"><canvas data-demo="reveal" aria-hidden="true"></canvas><button type="button" class="ctl" id="step">הלחיצה הבאה</button></div>
+        <div class="tx">
+          <h3>חשיפה הדרגתית בלחיצה</h3>
+          <p class="term" lang="en" dir="ltr">step-by-step reveal</p>
+          <p>כל לחיצה מוסיפה פרט אחד, כך שהקהל לא קורא קדימה והמרצה שולט בקצב.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="חשיפה הדרגתית בלחיצה (step-by-step reveal)" aria-pressed="false" aria-label="הוספה לבקשה: חשיפה הדרגתית בלחיצה">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="חשיפה הדרגתית בלחיצה (step-by-step reveal)" aria-label="העתקה: חשיפה הדרגתית בלחיצה">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-kinetic">
+        <div class="stage"><canvas data-demo="kinetic" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>טיפוגרפיה קינטית</h3>
+          <p class="term" lang="en" dir="ltr">kinetic typography</p>
+          <p>המילים עצמן זזות: נכנסות, מתפרקות או מתעצמות לפי המשמעות שלהן.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="טיפוגרפיה קינטית (kinetic typography)" aria-pressed="false" aria-label="הוספה לבקשה: טיפוגרפיה קינטית">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="טיפוגרפיה קינטית (kinetic typography)" aria-label="העתקה: טיפוגרפיה קינטית">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-morph">
+        <div class="stage"><canvas data-demo="morph" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>מורפינג בין צורות</h3>
+          <p class="term" lang="en" dir="ltr">morphing</p>
+          <p>צורה אחת הופכת לאחרת לעיני הקהל, למשל זרע שהופך לעץ. טוב להמחשת תהליך או שינוי.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="מורפינג בין צורות (morphing)" aria-pressed="false" aria-label="הוספה לבקשה: מורפינג בין צורות">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="מורפינג בין צורות (morphing)" aria-label="העתקה: מורפינג בין צורות">העתקה</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section id="audience" aria-labelledby="h-audience">
+    <h2 id="h-audience">הקהל משתתף</h2>
+    <ul class="grid">
+      <li class="fx wide" id="fx-game">
+        <div class="stage game" role="group" aria-label="משחקון: מדליקים את כל החלונות"><p id="gmsg" role="status">כל לחיצה הופכת חלון ואת שכניו. הדליקו את כולם.</p><div class="lights"><button type="button" aria-pressed="false" aria-label="חלון 1"></button><button type="button" aria-pressed="false" aria-label="חלון 2"></button><button type="button" aria-pressed="false" aria-label="חלון 3"></button><button type="button" aria-pressed="false" aria-label="חלון 4"></button><button type="button" aria-pressed="false" aria-label="חלון 5"></button><button type="button" aria-pressed="false" aria-label="חלון 6"></button><button type="button" aria-pressed="false" aria-label="חלון 7"></button><button type="button" aria-pressed="false" aria-label="חלון 8"></button><button type="button" aria-pressed="false" aria-label="חלון 9"></button><button type="button" aria-pressed="false" aria-label="חלון 10"></button><button type="button" aria-pressed="false" aria-label="חלון 11"></button><button type="button" aria-pressed="false" aria-label="חלון 12"></button><button type="button" aria-pressed="false" aria-label="חלון 13"></button><button type="button" aria-pressed="false" aria-label="חלון 14"></button><button type="button" aria-pressed="false" aria-label="חלון 15"></button><button type="button" aria-pressed="false" aria-label="חלון 16"></button><button type="button" aria-pressed="false" aria-label="חלון 17"></button><button type="button" aria-pressed="false" aria-label="חלון 18"></button><button type="button" aria-pressed="false" aria-label="חלון 19"></button><button type="button" aria-pressed="false" aria-label="חלון 20"></button><button type="button" aria-pressed="false" aria-label="חלון 21"></button><button type="button" aria-pressed="false" aria-label="חלון 22"></button><button type="button" aria-pressed="false" aria-label="חלון 23"></button><button type="button" aria-pressed="false" aria-label="חלון 24"></button></div></div>
+        <div class="tx">
+          <h3>משחקון בתוך השקף</h3>
+          <p class="term" lang="en" dir="ltr">embedded mini-game</p>
+          <p>שקף אחד הופך למשחק קצר או לחידון, והקהל משתתף במקום רק לצפות.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="משחקון בתוך השקף (embedded mini-game)" aria-pressed="false" aria-label="הוספה לבקשה: משחקון בתוך השקף">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="משחקון בתוך השקף (embedded mini-game)" aria-label="העתקה: משחקון בתוך השקף">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-cursor">
+        <div class="stage"><canvas data-demo="cursor" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>תגובה לתנועת העכבר</h3>
+          <p class="term" lang="en" dir="ltr">cursor-reactive elements</p>
+          <p>הרקע או האיור מגיבים למקום שבו נמצא הסמן, והשקף מרגיש חי.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="תגובה לתנועת העכבר (cursor-reactive elements)" aria-pressed="false" aria-label="הוספה לבקשה: תגובה לתנועת העכבר">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="תגובה לתנועת העכבר (cursor-reactive elements)" aria-label="העתקה: תגובה לתנועת העכבר">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-mic">
+        <div class="stage"><canvas data-demo="mic" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>תגובה לקול דרך המיקרופון</h3>
+          <p class="term" lang="en" dir="ltr">microphone input, Web Audio API</p>
+          <p>המצגת מקשיבה: מחיאות כפיים, נשיפה או דיבור מפעילים משהו על המסך. הדפדפן יבקש אישור להשתמש במיקרופון.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="תגובה לקול דרך המיקרופון (microphone input, Web Audio API)" aria-pressed="false" aria-label="הוספה לבקשה: תגובה לקול דרך המיקרופון">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="תגובה לקול דרך המיקרופון (microphone input, Web Audio API)" aria-label="העתקה: תגובה לקול דרך המיקרופון">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-hand">
+        <div class="stage"><canvas data-demo="hand" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>זיהוי תנועות ידיים במצלמה</h3>
+          <p class="term" lang="en" dir="ltr">webcam hand tracking, MediaPipe</p>
+          <p>מעבירים שקף או מסובבים דגם בתנועת יד באוויר, בלי שלט. דורש מצלמה ואישור בדפדפן.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="זיהוי תנועות ידיים במצלמה (webcam hand tracking, MediaPipe)" aria-pressed="false" aria-label="הוספה לבקשה: זיהוי תנועות ידיים במצלמה">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="זיהוי תנועות ידיים במצלמה (webcam hand tracking, MediaPipe)" aria-label="העתקה: זיהוי תנועות ידיים במצלמה">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-sound">
+        <div class="stage"><canvas data-demo="sound" aria-hidden="true"></canvas><button type="button" class="ctl" id="play">השמעה</button></div>
+        <div class="tx">
+          <h3>פסקול שנוצר בקוד</h3>
+          <p class="term" lang="en" dir="ltr">generative sound, Web Audio API</p>
+          <p>צלילים ומוזיקת רקע שמשתנים לפי מה שקורה על המסך, בלי קובצי שמע.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="פסקול שנוצר בקוד (generative sound, Web Audio API)" aria-pressed="false" aria-label="הוספה לבקשה: פסקול שנוצר בקוד">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="פסקול שנוצר בקוד (generative sound, Web Audio API)" aria-label="העתקה: פסקול שנוצר בקוד">העתקה</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+  <section id="hall" aria-labelledby="h-hall">
+    <h2 id="h-hall">שיעבוד גם באולם</h2>
+    <ul class="grid">
+      <li class="fx" id="fx-presenter">
+        <div class="stage"><canvas data-demo="presenter" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>חלון מרצה עם הערות ושעון</h3>
+          <p class="term" lang="en" dir="ltr">presenter view</p>
+          <p>הקהל רואה את השקף, והמרצה רואה בחלון נפרד הערות, זמן ומה מגיע אחר כך.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="חלון מרצה עם הערות ושעון (presenter view)" aria-pressed="false" aria-label="הוספה לבקשה: חלון מרצה עם הערות ושעון">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="חלון מרצה עם הערות ושעון (presenter view)" aria-label="העתקה: חלון מרצה עם הערות ושעון">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-single">
+        <div class="stage"><canvas data-demo="single" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>קובץ אחד שעובד בלי אינטרנט</h3>
+          <p class="term" lang="en" dir="ltr">single self-contained file, offline</p>
+          <p>הכול ארוז בקובץ אחד, כך שהמצגת נפתחת גם כשהרשת באולם לא עובדת.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="קובץ אחד שעובד בלי אינטרנט (single self-contained file, offline)" aria-pressed="false" aria-label="הוספה לבקשה: קובץ אחד שעובד בלי אינטרנט">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="קובץ אחד שעובד בלי אינטרנט (single self-contained file, offline)" aria-label="העתקה: קובץ אחד שעובד בלי אינטרנט">העתקה</button>
+          </div>
+        </div>
+      </li>
+      <li class="fx" id="fx-smooth">
+        <div class="stage"><canvas data-demo="smooth" aria-hidden="true"></canvas></div>
+        <div class="tx">
+          <h3>תנועה חלקה גם במחשב חלש</h3>
+          <p class="term" lang="en" dir="ltr">60fps, with a lightweight fallback</p>
+          <p>המצגת מפשטת את האפקטים כשהמחשב מתקשה, כדי שלא תיתקע באמצע ההרצאה.</p>
+          <div class="acts">
+            <button type="button" class="add" data-t="תנועה חלקה גם במחשב חלש (60fps, with a lightweight fallback)" aria-pressed="false" aria-label="הוספה לבקשה: תנועה חלקה גם במחשב חלש">הוספה לבקשה</button>
+            <button type="button" class="cp" data-t="תנועה חלקה גם במחשב חלש (60fps, with a lightweight fallback)" aria-label="העתקה: תנועה חלקה גם במחשב חלש">העתקה</button>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <p class="note">ההדגמות בדף הן איור קטן של הרעיון. במצגת עצמה קלוד בונה את האפקט סביב התוכן שלכם.</p>
+
+  <section class="build" id="build" aria-labelledby="h-build">
+    <h2 id="h-build">הבקשה שלכם</h2>
+    <p>כל ביטוי שהוספתם נכנס לכאן. השלימו את מה שבסוגריים, העתיקו, והדביקו בקלוד.</p>
+    <label class="sr-only" for="prompt">נוסח הבקשה</label>
+    <textarea id="prompt" spellcheck="false"></textarea>
+    <div class="row">
+      <button type="button" class="go-copy" id="copyall">העתקת הבקשה</button>
+      <button type="button" class="clear" id="clear">התחלה מחדש</button>
+    </div>
+    <p id="hint" role="status"></p>
+  </section>
+
+</div>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <p class="who">תום הגלעדי</p>
+    <p>הטמעת בינה מלאכותית בארגונים ובמערכת החינוך</p>
+    <p><a href="mailto:tomhagiladi@gmail.com" class="en">tomhagiladi@gmail.com</a> &middot; <a href="https://www.tomhagiladi.com/">האתר של תום הגלעדי</a></p>
+    <div class="accessibility-statement">
+      <h2>הצהרת נגישות</h2>
+      <p>אתר זה עומד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ותקן ישראלי ת"י 5568 המבוסס על הנחיות <span class="en" lang="en">WCAG 2.0</span> ברמה <span class="en" lang="en">AA</span>.</p>
+      <p>אם נתקלתם בבעיית נגישות באתר, אנא פנו אלינו ונשמח לסייע:</p>
+      <p><strong>רכז נגישות:</strong> תום הגלעדי<br><strong>אימייל:</strong> <a href="mailto:tomhagiladi@gmail.com" class="en">tomhagiladi@gmail.com</a></p>
+    </div>
+  </div>
+</footer>
+<div id="bar" hidden><div class="wrap"><p id="count"></p><a href="#build">לבקשה שלכם</a></div></div>
+<div id="live" class="sr-only" role="status"></div>
+<script>
+{
+// ---------- small live demos, one canvas each. D.<name>(c, w, h, t, s): c = 2d context, t = seconds, s = the demo's own state
+const LIT = '#FFC857', SIL = '#B4B8BD', INK = '#16181B', STEEL = '#3A3F45', MID = '#6F747B', PALE = '#ECEEF0';
+const TAU = Math.PI * 2, { sin, cos, abs, min, max, floor, PI, hypot } = Math;
+const clamp = (x, a = 0, b = 1) => min(b, max(a, x));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const mix = (a, b, k) => a + (b - a) * k;
+const rng = seed => () => { seed = (seed * 16807) % 2147483647; return (seed & 0xfffff) / 0x100000; };
+const dot = (c, x, y, r, f) => { c.fillStyle = f; c.beginPath(); c.arc(x, y, max(0, r), 0, TAU); c.fill(); };
+const rect = (c, x, y, w, h, f) => { c.fillStyle = f; c.fillRect(x, y, w, h); };
+const poly = (c, pts, f) => { c.fillStyle = f; c.beginPath(); pts.forEach(p => c.lineTo(p[0], p[1])); c.closePath(); c.fill(); };
+const text = (c, s, x, y, size, f = '#fff', weight = 900) => {
+  c.font = `${weight} ${size}px "Noto Sans Hebrew","Segoe UI",sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.direction = 'rtl'; c.fillStyle = f; c.fillText(s, x, y);
+};
+const slide = (c, x, y, w, h, bars) => {           // a small slide with a title line and bars
+  rect(c, x, y, w, h, '#fff'); rect(c, x + w * .45, y + h * .12, w * .45, h * .09, INK);
+  bars.forEach((b, i) => rect(c, x + w * (.1 + i * .8 / bars.length), y + h * (.88 - b * .55), w * .55 / bars.length, h * b * .55, i === 1 ? LIT : MID));
+};
+const B = [.4, .9, .6, .75];
+const blocks = (() => { const r = rng(77), a = []; for (let x = -2; x <= 2; x++) for (let z = -2; z <= 2; z++) if (r() > .16) a.push([x, z, .5 + r() * 2.1, r() > .72]); return a; })();
+const resample = (pts, n) => {
+  const seg = pts.map((p, i) => { const q = pts[(i + 1) % pts.length]; return hypot(q[0] - p[0], q[1] - p[1]); });
+  const tot = seg.reduce((a, b) => a + b), out = []; let i = 0, acc = 0;
+  for (let k = 0; k < n; k++) { const d = tot * k / n; while (acc + seg[i] < d) acc += seg[i++]; const p = pts[i], q = pts[(i + 1) % pts.length], u = (d - acc) / seg[i]; out.push([mix(p[0], q[0], u), mix(p[1], q[1], u)]); }
+  return out;
+};
+const seedShape = resample(Array.from({ length: 60 }, (_, i) => { const a = i / 60 * TAU - PI / 2; return [cos(a) * .2, sin(a) * .28 + .1]; }), 160);
+const treeShape = resample([[0, -.95], [.16, -.68], [.1, -.68], [.34, -.34], [.2, -.34], [.5, .1], [.3, .1], [.62, .55], [.12, .55], [.12, .9], [-.12, .9], [-.12, .55], [-.62, .55], [-.3, .1], [-.5, .1], [-.2, -.34], [-.34, -.34], [-.1, -.68], [-.16, -.68]], 160);
+const skyline = (c, w, h, seed, step, lo, hi, col, off, win) => {
+  const n = Math.ceil(w / step) + 2, first = floor(off / step);
+  for (let i = 0; i < n; i++) {
+    const r = rng((first + i + 500) * 7919 + seed); r(); r();
+    const bh = h * mix(lo, hi, r()), x = (first + i) * step - off, bw = step * .86;
+    rect(c, x, h - bh, bw, bh, col);
+    if (win) for (let yy = h - bh + 8; yy < h - 6; yy += 13) for (let k = 0; k < 3; k++) rect(c, x + bw * (.16 + k * .27), yy, bw * .15, 6, r() > .72 ? LIT : win);
+  }
+};
+const heroShapes = (() => {
+  const N = 900, S = [[], [], []];
+  for (let i = 0; i < N; i++) {                    // 0: the REP tower, two faces of windows
+    if (i < 640) { const col = i % 8, row = floor(i / 8) % 16, q = floor(i / 128); const x = -.62 + col * .105 + (q % 3) * .028, y = -.8 + row * .108 + floor(q / 3) * .035; S[0].push([x, y + (x + .62) * .13]); }
+    else { const k = i - 640, col = k % 4, row = floor(k / 4) % 16, q = floor(k / 64); const x = .28 + col * .085 + (q % 2) * .024, y = -.8 + row * .108 + floor(q / 2) * .035; S[0].push([x, y + .12 - (x - .28) * .3]); }
+  }
+  const hs = [.45, .8, .62, 1.05, 1.5];            // 1: a bar chart
+  const tot = hs.reduce((a, b) => a + b);
+  let i = 0; hs.forEach((bh, b) => { const n = b === 4 ? N - i : floor(N * bh / tot); for (let k = 0; k < n; k++, i++) { const col = k % 7, row = floor(k / 7); S[1].push([-.85 + b * .36 + col * .038, .82 - row * bh / (n / 7)]); } });
+  for (let k = 0; k < N; k++) {                    // 2: a globe
+    const y = 1 - 2 * (k + .5) / N, r = Math.sqrt(1 - y * y), a = k * 2.39996; S[2].push([cos(a) * r, y, sin(a) * r]);
+  }
+  return S;
+})();
+
+const D = {
+  hero(c, w, h, t) {
+    const R = min(w * .46, h * .46), cx = w * .5, cy = h * .5, per = 5.2, k = floor(t / per), u = ease(((t % per) - 3.4) / 1.7);
+    const A = heroShapes[k % 3], Z = heroShapes[(k + 1) % 3], n = w < 420 ? 2 : 1;
+    const at = (p, ty, i) => { if (ty !== 2) return [p[0], p[1], 1]; const a = t * .5; return [p[0] * cos(a) - p[2] * sin(a), p[1], .35 + .65 * ((p[0] * sin(a) + p[2] * cos(a)) * .5 + .5)]; };
+    for (let i = 0; i < 900; i += n) {
+      const a = at(A[i], k % 3, i), b = at(Z[i], (k + 1) % 3, i), d = clamp(u * 1.5 - (i % 90) / 180), e = ease(d), sw = sin(e * PI) * .22;
+      const x = cx + (mix(a[0], b[0], e) + sw * cos(i)) * R, y = cy + (mix(a[1], b[1], e) + sw * sin(i * 1.7)) * R;
+      const on = (i * 7) % 23 < 4; c.globalAlpha = mix(a[2], b[2], e);
+      const s = on ? 5 : 3.6; rect(c, x - s / 2, y - s / 2, s, s, on ? LIT : '#D4D7DB');
+    }
+    c.globalAlpha = 1;
+  },
+  scene(c, w, h, t, s) {
+    const a = t * .35 + (s.px != null ? s.px * 2 : 0), k = h * .125, ca = cos(a), sa = sin(a), P = (x, y, z) => [w / 2 + (x * ca - z * sa) * k * 1.25, h * .62 - y * k + (x * sa + z * ca) * k * .62];
+    poly(c, [P(-2.8, 0, -2.8), P(2.8, 0, -2.8), P(2.8, 0, 2.8), P(-2.8, 0, 2.8)], STEEL);
+    [...blocks].sort((p, q) => (p[0] * sa + p[1] * ca) - (q[0] * sa + q[1] * ca)).forEach(([x, z, y, on]) => {
+      const r = .36, C = [[x - r, z - r], [x + r, z - r], [x + r, z + r], [x - r, z + r]];
+      C.forEach((p, i) => { const q = C[(i + 1) % 4], nx = [0, 1, 0, -1][i], nz = [-1, 0, 1, 0][i], face = nx * sa + nz * ca; if (face <= 0) return; const lit = (nx * ca - nz * sa) * .5 + .5; poly(c, [P(p[0], 0, p[1]), P(q[0], 0, q[1]), P(q[0], y, q[1]), P(p[0], y, p[1])], on ? (lit > .5 ? '#E0A93A' : '#B98722') : (lit > .5 ? '#8D9299' : '#5F656C')); });
+      poly(c, C.map(p => P(p[0], y, p[1])), on ? LIT : '#D4D7DB');
+    });
+  },
+  camera(c, w, h, t) {
+    const st = [[0, 0], [1.5, -.7], [2.9, .3], [2, 1.5], [.5, 1.3]], T = t / 2.6, i = floor(T) % 5, u = ease((T % 1) * 1.5 - .4), p = st[i], q = st[(i + 1) % 5];
+    const z = mix(1, .62, sin(u * PI)), k = h * .82 * z, X = mix(p[0], q[0], u), Y = mix(p[1], q[1], u), r = sin(u * PI) * .12 * (i % 2 ? 1 : -1);
+    c.save(); c.translate(w / 2, h / 2); c.rotate(r); c.scale(k, k); c.translate(-X, -Y);
+    c.strokeStyle = LIT; c.lineWidth = .02; c.setLineDash([.06, .05]); c.beginPath(); st.concat([st[0]]).forEach(v => c.lineTo(v[0], v[1])); c.stroke(); c.setLineDash([]);
+    st.forEach((v, j) => slide(c, v[0] - .44, v[1] - .27, .88, .54, B.map((b, m) => .3 + ((b * 7 + j * 3 + m) % 7) / 10)));
+    c.restore();
+  },
+  zoom(c, w, h, t) {
+    const u = ease((.5 - .5 * cos(t * .7)) * 1.5 - .25), z = Math.exp(u * 2.3), k = h * .3 * z, fx = .98 * u, fy = -.35 * u;
+    c.save(); c.translate(w / 2, h / 2); c.scale(k, k); c.translate(-fx, -fy);
+    for (let x = -3; x <= 3; x++) for (let y = -2; y <= 2; y++) {
+      const X = x * .98, Y = y * .7 - .35 * (x === 1 ? 1 : abs(x) % 2), on = x === 1 && y === 0;
+      rect(c, X - .4, Y - .26, .8, .52, on ? '#fff' : ['#4B5057', '#6F747B', '#8D9299'][abs(x * 2 + y) % 3]);
+      if (on) { rect(c, X + .02, Y - .2, .3, .05, INK); B.forEach((b, i) => rect(c, X - .3 + i * .16, Y + .2 - b * .28, .1, b * .28, i === 1 ? LIT : MID)); for (let j = 0; j < 3; j++) rect(c, X + .02 + j * 0, Y - .12 + j * .03, .3 - j * .05, .012, SIL); }
+      else { rect(c, X - .02, Y - .19, .34, .05, '#24282D'); rect(c, X + .1, Y - .1, .22, .03, '#3A3F45'); }
+    }
+    c.restore();
+  },
+  parallax(c, w, h, t) {
+    dot(c, w * .76 - (t * 1.2) % 20, h * .3, h * .13, LIT);
+    skyline(c, w, h, 11, w / 9, .45, .72, '#3F454C', t * 6);
+    skyline(c, w, h, 29, w / 6.5, .3, .55, '#5F656C', t * 20);
+    skyline(c, w, h, 53, w / 4.2, .16, .42, '#A4A8AE', t * 55, '#6F747B');
+  },
+  procedural(c, w, h, t) {
+    const per = 3.4, k = floor(t / per), u = (t % per) / per, r = rng(k * 131 + 17), n = 9; r(); r();
+    const hy = h * .86, sun = [w * (.2 + r() * .6), h * (.22 + r() * .15)]; dot(c, sun[0], sun[1], h * .09 * ease(u * 5), LIT);
+    rect(c, 0, hy, w, h - hy, STEEL);
+    for (let i = 0; i < n; i++) {
+      const kind = r(), x = w * (i + .5) / n, H = h * (.2 + r() * .45) * ease(u * 4 - i * .16) * (u > .92 ? (1 - u) / .08 : 1), bw = w / n * .74;
+      if (kind < .5) { rect(c, x - bw / 2, hy - H, bw, H, ['#8D9299', '#B4B8BD', '#6F747B'][floor(r() * 3)]); for (let y = hy - H + 7; y < hy - 7; y += 12) for (let j = 0; j < 3; j++) rect(c, x - bw * .34 + j * bw * .25, y, bw * .14, 6, r() > .7 ? LIT : STEEL); }
+      else if (kind < .8) { rect(c, x - 2, hy - H * .4, 4, H * .4, SIL); [0, .22, .44].forEach(q => poly(c, [[x, hy - H * (.62 + q)], [x + bw * (.5 - q * .5), hy - H * (.24 + q)], [x - bw * (.5 - q * .5), hy - H * (.24 + q)]], '#D4D7DB')); }
+      else { rect(c, x - bw * .4, hy - H * .4, bw * .8, H * .4, '#D4D7DB'); poly(c, [[x, hy - H * .68], [x + bw * .52, hy - H * .4], [x - bw * .52, hy - H * .4]], MID); rect(c, x - 4, hy - H * .24, 8, H * .24, LIT); }
+    }
+  },
+  physics(c, w, h, t, s) {
+    if (!s.b) { const r = rng(5); s.b = Array.from({ length: 13 }, (_, i) => ({ x: w * (.1 + .8 * r()), y: h * (.1 + .75 * r()), vx: (r() - .5) * 200, vy: 0, r: h * (.06 + r() * .065), on: i % 4 === 0 })); s.t = t; s.k = 0; }
+    const dt = clamp(t - s.t, 0, .033) / 2; s.t = t;
+    if (dt && floor(t / 7) !== s.k) { s.k = floor(t / 7); s.b.forEach((b, i) => { b.vy -= 420 + (i * 97) % 260; b.vx += ((i * 53) % 300) - 150; }); }
+    for (let step = 0; step < 2 && dt; step++) {
+      s.b.forEach(b => {
+        if (s.g === b) { b.vx = (s.mx - b.x) * 12; b.vy = (s.my - b.y) * 12; } else b.vy += 900 * dt;
+        b.x += b.vx * dt; b.y += b.vy * dt;
+        if (b.x < b.r) { b.x = b.r; b.vx = abs(b.vx) * .7; } if (b.x > w - b.r) { b.x = w - b.r; b.vx = -abs(b.vx) * .7; }
+        if (b.y > h - b.r) { b.y = h - b.r; b.vy = -abs(b.vy) * .62; b.vx *= .985; } if (b.y < b.r) { b.y = b.r; b.vy = abs(b.vy) * .5; }
+      });
+      s.b.forEach((a, i) => s.b.slice(i + 1).forEach(b => { const dx = b.x - a.x, dy = b.y - a.y, d = hypot(dx, dy) || 1, o = a.r + b.r - d; if (o <= 0) return; const nx = dx / d, ny = dy / d, v = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny; a.x -= nx * o / 2; a.y -= ny * o / 2; b.x += nx * o / 2; b.y += ny * o / 2; if (v < 0) { const j = v * .85; a.vx += nx * j; a.vy += ny * j; b.vx -= nx * j; b.vy -= ny * j; } }));
+    }
+    s.b.forEach(b => { dot(c, b.x, b.y, b.r, b.on ? '#D9A132' : '#8D9299'); dot(c, b.x - b.r * .12, b.y - b.r * .12, b.r * .85, b.on ? LIT : '#C6CACE'); dot(c, b.x - b.r * .35, b.y - b.r * .38, b.r * .2, '#fff'); });
+  },
+  shader(c, w, h, t, s) {
+    const W = 80, H = 45; if (!s.o) { s.o = document.createElement('canvas'); s.o.width = W; s.o.height = H; s.x = s.o.getContext('2d'); s.d = s.x.createImageData(W, H); }
+    const ramp = [[22, 24, 27], [58, 63, 69], [150, 112, 48], [255, 200, 87], [255, 246, 222]], d = s.d.data;
+    for (let y = 0, i = 0; y < H; y++) for (let x = 0; x < W; x++, i += 4) {
+      const X = x / 13, Y = y / 13, q = sin(X * 1.1 + t * .7 + sin(Y * 1.6 - t * .5) * 1.4), p = sin(Y * 2 + X * .6 - t * .9 + q * 1.5), v = clamp((q * .35 + p * .5 + sin((X + Y) * 1.3 + p + t * .4) * .35) * .5 + .45) * 3.999, k = floor(v), f = v - k;
+      for (let j = 0; j < 3; j++) d[i + j] = mix(ramp[k][j], ramp[k + 1][j], f); d[i + 3] = 255;
+    }
+    s.x.putImageData(s.d, 0, 0); c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high'; c.drawImage(s.o, 0, 0, w, h);
+  },
+  cinema(c, w, h, t) {
+    const f = ease((.5 - .5 * cos(t * .9)) * 1.6 - .3), r = rng(41);
+    for (let i = 0; i < 26; i++) {
+      const x = w * r(), y = h * (.08 + r() * .84), R = mix(h * .05, h * (.12 + r() * .1), f), a = mix(.95, .3, f), warm = r() > .45, col = warm ? '255,200,87' : '212,215,219';
+      const g = c.createRadialGradient(x, y, 0, x, y, R); g.addColorStop(0, `rgba(${col},${a})`); g.addColorStop(mix(.12, .86, f), `rgba(${col},${a * mix(.35, .85, f)})`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.fillRect(x - R, y - R, R * 2, R * 2);
+    }
+    const k = h * .3, cx = w / 2, g = c.createRadialGradient(cx, h / 2, 0, cx, h / 2, k * 2.1); g.addColorStop(0, `rgba(255,200,87,${.55 * f})`); g.addColorStop(1, 'rgba(255,200,87,0)'); c.fillStyle = g; c.fillRect(0, 0, w, h);
+    c.globalAlpha = mix(.45, 1, f); slide(c, cx - k * 1.2, h / 2 - k * .75, k * 2.4, k * 1.5, B); c.globalAlpha = 1;
+  },
+  particles(c, w, h, t) {
+    for (let i = 0; i < 420; i++) {
+      const lag = (i % 60) * .022, T = t * .55 - lag, r = rng(i * 37 + 9); r(); const a = r() * TAU, d = Math.sqrt(r()), pul = .75 + .35 * sin(t * .8 + d * 3);
+      const x = w * (.5 + .27 * sin(T * 1.3)) + cos(a + t * .3) * d * h * .4 * pul, y = h * (.5 + .16 * sin(T * 2.1 + 1)) + sin(a + t * .3 + d) * d * h * .24 * pul;
+      c.globalAlpha = .45 + .55 * r(); dot(c, x, y, i % 9 ? 1.6 : 2.6, i % 9 ? '#D4D7DB' : LIT);
+    }
+    c.globalAlpha = 1;
+  },
+  chart(c, w, h, t) {
+    const per = 4.2, k = floor(t / per), u = (t % per), n = 6, y0 = h * .86, v = j => { const r = rng((j + 3) * 977); r(); return Array.from({ length: n }, () => .25 + r() * .6); }, a = v(k), b = v(k + 1);
+    rect(c, w * .08, y0, w * .84, 2, SIL);
+    const V = a.map((q, i) => mix(q, b[i], ease((u - i * .09) / 1.1))), top = V.indexOf(max(...V));
+    V.forEach((q, i) => { const x = w * (.11 + i * .137), bw = w * .095, H = h * .68 * q; rect(c, x, y0 - H, bw, H, i === top ? LIT : '#8D9299'); text(c, String(Math.round(q * 100)), x + bw / 2, y0 - H - 12, 15, i === top ? LIT : '#fff', 600); });
+  },
+  slider(c, w, h, t, s) {
+    const v = +document.getElementById('occ').value, n = 48, on = Math.round(n * v / 100), H = h - 60, bw = w * .5, x0 = w * .06, cw = bw / 12, ch = (H - 20) / 4;
+    rect(c, x0 - 6, 14, bw + 8, H - 12, STEEL);
+    for (let i = 0; i < n; i++) { const o = (i * 29) % n; rect(c, x0 + (i % 12) * cw, 20 + floor(i / 12) * ch, cw - 5, ch - 6, o < on ? LIT : MID); }
+    text(c, v + '%', w * .79, H * .42, min(46, w * .13)); text(c, `${on} מתוך ${n} משרדים`, w * .785, H * .76, min(15, w * .037), SIL, 600);
+  },
+  line(c, w, h, t) {
+    const per = 6, u = clamp((t % per) / 4.4), k = h * .9, X = w / 2 - k * .62, Y = h * .06;
+    const L = [[[0, .95], [1.24, .95]], [[.2, .95], [.2, .12], [.62, .02], [.62, .95]], [[.62, .02], [.95, .2], [.95, .95]]];
+    for (let r = 0; r < 5; r++) L.push([[.28, .26 + r * .13], [.54, .22 + r * .135]], [[.7, .25 + r * .135], [.88, .33 + r * .125]]);
+    L.push([[1.1, .95], [1.1, .7], [1.02, .62], [1.1, .5], [1.18, .62], [1.1, .7]]);
+    const len = L.map(p => p.slice(1).reduce((a, q, i) => a + hypot(q[0] - p[i][0], q[1] - p[i][1]), 0)), tot = len.reduce((a, b) => a + b); let left = u * tot, pen = null;
+    c.lineWidth = 3.2; c.lineCap = c.lineJoin = 'round';
+    L.forEach((p, i) => {
+      if (left <= 0) return; c.strokeStyle = i > 2 && i % 4 === 0 ? LIT : '#fff'; c.beginPath(); c.moveTo(X + p[0][0] * k, Y + p[0][1] * k); let d = min(left, len[i]);
+      for (let j = 1; j < p.length && d > 0; j++) { const a = p[j - 1], b = p[j], s = hypot(b[0] - a[0], b[1] - a[1]), q = min(1, d / s); pen = [X + mix(a[0], b[0], q) * k, Y + mix(a[1], b[1], q) * k]; c.lineTo(...pen); d -= s; }
+      c.stroke(); left -= len[i];
+    });
+    if (u < 1 && pen) dot(c, pen[0], pen[1], 6, LIT);
+  },
+  reveal(c, w, h, t, s) {
+    const n = s.n ?? 1; rect(c, w * .1, h * .1, w * .8, h * .56, '#fff'); s.a = mix(s.a ?? n, n, .16);
+    [.5, .62, .42].forEach((l, i) => { const a = clamp(s.a - i); if (!a) return; c.globalAlpha = a; const y = h * (.2 + i * .17); dot(c, w * .83, y, 7, i === n - 1 ? LIT : MID); rect(c, w * .79 - w * l - (1 - a) * 20, y - 5, w * l, 10, i === n - 1 ? INK : SIL); c.globalAlpha = 1; });
+  },
+  kinetic(c, w, h, t) {
+    const per = 2.3, k = floor(t / per) % 4, u = (t % per) / per, S = min(w * .17, h * .32), x = w / 2, y = h / 2;
+    if (k === 0) text(c, 'גדל', x, y, S * mix(.35, 1.7, ease(u * 1.3)));
+    if (k === 1) { const f = clamp(u * 1.7); [...'נופל'].forEach((ch, i) => { const g = clamp(u * 2 - i * .22); text(c, ch, x + (1.5 - i) * S * .62, mix(-S, h - S * .55, g * g) - abs(sin(clamp(u * 2 - i * .22 - 1, 0, 1) * PI)) * S * .4, S * 1.1); }); }
+    if (k === 2) [...'מתפרק'].forEach((ch, i) => { const g = ease(u * 1.8 - .5); c.save(); c.translate(x + (2 - i) * S * .62 * (1 + g * .8), y + g * sin(i * 2.4) * h * .28); c.rotate(g * (i - 2) * .55); text(c, ch, 0, 0, S * 1.1, i === 2 ? LIT : '#fff'); c.restore(); });
+    if (k === 3) { const p = 1 + .16 * max(0, sin(u * PI * 6)); text(c, 'פועם', x, y, S * 1.25 * p, LIT); }
+  },
+  morph(c, w, h, t) {
+    const u = ease((.5 - .5 * cos(t * .85)) * 1.7 - .35), k = h * .44, y = h * .5;
+    rect(c, w * .2, y + k * .9, w * .6, 3, MID);
+    const P = seedShape.map((p, i) => { const q = treeShape[i]; return [w / 2 + mix(p[0], q[0], u) * k, y + mix(p[1] + .5, q[1], u) * k]; });
+    poly(c, P, LIT); c.save(); c.clip(); rect(c, w / 2, 0, w / 2, h, 'rgba(22,24,27,.16)'); c.restore();
+  },
+  cursor(c, w, h, t, s) {
+    const mx = s.px != null ? (s.px + .5) * w : w * (.5 + .34 * sin(t * .9)), my = s.px != null ? (s.py + .5) * h : h * (.5 + .3 * sin(t * 1.4)); s.x = mix(s.x ?? mx, mx, .18); s.y = mix(s.y ?? my, my, .18);
+    const g = h / 9, nx = floor(w / g);
+    for (let i = 0; i < nx; i++) for (let j = 0; j < 9; j++) { const x = (i + .5) * w / nx, y = (j + .5) * g, d = hypot(x - s.x, y - s.y), k = clamp(1 - d / (h * .5)), z = g * (.3 + .5 * k); c.globalAlpha = .45 + .55 * k; rect(c, x - z / 2, y - z / 2, z, z, k > .3 ? LIT : MID); }
+    c.globalAlpha = 1;
+  },
+  mic(c, w, h, t) {
+    const clap = Math.exp(-((t * .9) % 1) * 4), x = w * .5, y = h * .5, n = 27;
+    for (let i = 0; i < n; i++) { const d = abs(i - 13), a = h * (.05 + (.5 + .5 * sin(i * 1.7 + t * 9)) * (.12 + .5 * clap) * Math.exp(-d * .07)); if (d > 3) rect(c, x + (i - 13) * w * .034 - 3, y - a / 2, 6, a, d % 4 ? SIL : LIT); }
+    c.strokeStyle = LIT; c.lineWidth = 2; c.globalAlpha = clap; c.beginPath(); c.arc(x, y, h * (.2 + .24 * (1 - clap)), 0, TAU); c.stroke(); c.globalAlpha = 1;
+    const k = h * .1; c.fillStyle = '#fff'; c.beginPath(); c.roundRect(x - k * .55, y - k * 1.5, k * 1.1, k * 2, k * .55); c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 3; c.beginPath(); c.arc(x, y - k * .1, k, 0, PI); c.moveTo(x, y + k * .9); c.lineTo(x, y + k * 1.6); c.stroke();
+  },
+  hand(c, w, h, t) {
+    const u = (t * .4) % 1, m = ease(u * 2 - .3), off = -m * w * .62, hx = w * (.66 - .36 * m) + (u > .7 ? ease((u - .7) / .3) * w * .36 : 0), k = h * .3, y = h * .7, W = w * .5;
+    [0, 1].forEach(i => slide(c, w * .25 + off + i * w * .62, h * .1, W, h * .5, i ? [.8, .5, .95, .3] : B));
+    const F = [[[-.1, .5], [-.38, .2], [-.6, -.05], [-.76, -.24]], [[-.1, .5], [-.24, -.2], [-.3, -.6], [-.34, -.95]], [[-.1, .5], [0, -.26], [0, -.72], [0, -1.1]], [[-.1, .5], [.2, -.2], [.26, -.6], [.3, -.95]], [[-.1, .5], [.38, -.06], [.5, -.36], [.58, -.64]]];
+    const pass = (lw, col) => { c.lineWidth = lw; c.strokeStyle = col; c.lineCap = c.lineJoin = 'round'; F.forEach(f => { c.beginPath(); f.forEach(p => c.lineTo(hx + p[0] * k, y + p[1] * k)); c.stroke(); }); };
+    pass(k * .3, '#8D9299'); poly(c, [[-.12, .62], [-.36, .16], [-.24, -.2], [.2, -.2], [.4, -.04], [.22, .62]].map(p => [hx + p[0] * k, y + p[1] * k]), '#8D9299'); pass(2, '#fff'); F.forEach(f => f.forEach(p => dot(c, hx + p[0] * k, y + p[1] * k, 4, LIT)));
+  },
+  sound(c, w, h, t, s) {
+    const live = s.on ? 1 : .55;
+    for (let i = 0; i < 5; i++) { c.strokeStyle = i === 2 ? LIT : SIL; c.globalAlpha = (i === 2 ? 1 : .5); c.lineWidth = i === 2 ? 3.5 : 1.6; c.beginPath(); for (let x = 0; x <= w; x += 4) { const e = sin(x / w * PI), y = h * .42 + sin(x * (.018 + i * .006) + t * (1.4 + i * .5)) * e * h * (.1 + i * .035) * live * (s.on ? 1.3 : 1); c.lineTo(x, y); } c.stroke(); }
+    c.globalAlpha = 1;
+  },
+  presenter(c, w, h, t) {
+    rect(c, w * .47, h * .1, w * .48, h * .56, '#fff'); slide(c, w * .47, h * .1, w * .48, h * .56, B); rect(c, w * .7, h * .66, w * .02, h * .14, SIL); rect(c, w * .63, h * .8, w * .16, h * .03, SIL);
+    text(c, 'הקהל', w * .71, h * .91, 15, SIL, 600);
+    rect(c, w * .05, h * .24, w * .36, h * .5, INK); c.strokeStyle = SIL; c.lineWidth = 2; c.strokeRect(w * .05, h * .24, w * .36, h * .5); rect(c, w * .02, h * .75, w * .42, h * .035, SIL);
+    const q = floor(12 * 60 + 40 + t), m = String(floor(q / 60) % 60).padStart(2, '0') + ':' + String(q % 60).padStart(2, '0'); c.save(); text(c, m, w * .14, h * .35, min(20, w * .055), LIT); c.restore();
+    slide(c, w * .08, h * .47, w * .13, h * .2, [.6, .9, .4]); [.13, .15, .1, .14].forEach((l, i) => rect(c, w * .385 - w * l, h * (.33 + i * .09), w * l, 5, i === floor(t / 1.5) % 4 ? LIT : MID));
+    text(c, 'המרצה', w * .23, h * .91, 15, SIL, 600);
+  },
+  single(c, w, h, t) {
+    const x = w * .5, y = h * .52, k = h * .32, u = (t * .33) % 1;
+    for (let i = 0; i < 9; i++) { const g = (u + i / 9) % 1, a = i * 2.4, d = (1 - ease(g)) * h * .95, px = x + cos(a) * d * 1.3, py = y + sin(a) * d * .7, z = mix(17, 5, g); c.globalAlpha = clamp(g * 4) * (g > .9 ? (1 - g) * 10 : 1); if (i % 3 === 0) dot(c, px, py, z * .6, LIT); else rect(c, px - z / 2, py - z / 2, z, z * (i % 3 === 1 ? .65 : 1), i % 3 === 1 ? '#fff' : SIL); }
+    c.globalAlpha = 1; poly(c, [[x - k * .72, y - k], [x + k * .32, y - k], [x + k * .72, y - k * .6], [x + k * .72, y + k], [x - k * .72, y + k]], '#fff'); poly(c, [[x + k * .32, y - k], [x + k * .32, y - k * .6], [x + k * .72, y - k * .6]], SIL);
+    const wx = x, wy = y + k * .45; c.lineCap = 'round'; c.strokeStyle = INK; c.lineWidth = k * .1; [.28, .52, .76].forEach(r => { c.beginPath(); c.arc(wx, wy, k * r, PI * 1.25, PI * 1.75); c.stroke(); }); dot(c, wx, wy, k * .08, INK);
+    c.strokeStyle = '#fff'; c.lineWidth = k * .24; c.beginPath(); c.moveTo(x - k * .42, y - k * .4); c.lineTo(x + k * .42, y + k * .55); c.stroke(); c.strokeStyle = '#D9A132'; c.lineWidth = k * .11; c.stroke();
+  },
+  smooth(c, w, h, t) {
+    [[.27, 6, 'מחשב חלש'], [.73, 46, 'מחשב חזק']].forEach(([cx, n, s]) => {
+      const x = w * cx, y = h * .42, W = w * .36, H = h * .5; rect(c, x - W / 2, y - H / 2, W, H, INK); c.strokeStyle = SIL; c.lineWidth = 3; c.strokeRect(x - W / 2, y - H / 2, W, H); rect(c, x - W * .6, y + H / 2, W * 1.2, h * .035, SIL);
+      c.globalAlpha = 1; for (let i = 0; i < n; i++) { const a = t * 1.5 + i * TAU / n, r = n > 9 ? .62 + .3 * sin(i * 3.1) : .85; dot(c, x + cos(a) * W * .4 * r, y + sin(a) * H * .4 * r, n > 9 ? (i % 5 ? 2 : 4) : 5, i % (n > 9 ? 5 : 3) ? '#fff' : LIT); }
+      text(c, s, x, h * .87, 15, '#fff', 600);
+    });
+  },
+};
+
+// ---------- one loop for all the demos; only what is on screen is drawn
+const $ = id => document.getElementById(id), say = m => { $('live').textContent = ''; setTimeout(() => { $('live').textContent = m; }, 30); };
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+let paused = still.matches, clock = 1.4, last = 0;
+const STILL = { hero: 1, camera: 0, zoom: 1.2, procedural: 1.9, physics: 0, line: 4.6, kinetic: 1.6, morph: 3.7, hand: 1, chart: 1.5, cinema: 3.4 };
+const demos = [...document.querySelectorAll('canvas[data-demo]')].map(el => ({ el, k: el.dataset.demo, c: el.getContext('2d'), s: {}, vis: false }));
+const draw = (d, t) => {
+  const w = d.el.clientWidth, h = d.el.clientHeight, r = min(2, devicePixelRatio || 1); if (!w || !h) return;
+  if (d.el.width !== Math.round(w * r) || d.el.height !== Math.round(h * r)) { d.el.width = Math.round(w * r); d.el.height = Math.round(h * r); if (d.k === 'physics') d.s.b = null; }
+  d.c.setTransform(r, 0, 0, r, 0, 0); d.c.clearRect(0, 0, w, h); D[d.k](d.c, w, h, t, d.s);
+};
+const paint = () => demos.forEach(d => draw(d, STILL[d.k] ?? clock));
+const seen = new IntersectionObserver(es => es.forEach(en => { demos.find(d => d.el === en.target).vis = en.isIntersecting; }), { rootMargin: '60px' });
+demos.forEach(d => seen.observe(d.el));
+const loop = now => { const dt = min(.05, (now - last) / 1000); last = now; if (!paused) { clock += dt; demos.forEach(d => { if (d.vis) draw(d, clock); }); } requestAnimationFrame(loop); };
+const label = () => { $('motion').textContent = paused ? 'הפעלת התנועה' : 'עצירת התנועה'; };
+$('motion').onclick = () => { paused = !paused; label(); };
+const sized = new ResizeObserver(() => { if (paused) paint(); }); sized.observe(document.body);
+label(); paint(); requestAnimationFrame(loop);
+if (document.fonts) document.fonts.ready.then(() => { if (paused) paint(); });
+const redraw = k => { if (paused) { const d = demos.find(x => x.k === k); d.s.a = d.s.n; draw(d, STILL[k] ?? clock); } };
+
+// ---------- the demos people can touch
+demos.filter(d => ['scene', 'cursor'].includes(d.k)).forEach(d => {
+  d.el.onpointermove = ev => { const b = d.el.getBoundingClientRect(); d.s.px = (ev.clientX - b.left) / b.width - .5; d.s.py = (ev.clientY - b.top) / b.height - .5; };
+  d.el.onpointerleave = () => { if (d.k === 'cursor') d.s.px = null; };
+});
+{
+  const d = demos.find(x => x.k === 'physics'), at = ev => { const b = d.el.getBoundingClientRect(); d.s.mx = ev.clientX - b.left; d.s.my = ev.clientY - b.top; };
+  d.el.onpointerdown = ev => { at(ev); d.s.g = d.s.b?.find(b => hypot(b.x - d.s.mx, b.y - d.s.my) < b.r * 1.4) || null; if (d.s.g) d.el.setPointerCapture(ev.pointerId); };
+  d.el.onpointermove = at; d.el.onpointerup = d.el.onpointercancel = () => { d.s.g = null; };
+}
+$('occ').oninput = () => redraw('slider');
+$('step').onclick = () => { const s = demos.find(d => d.k === 'reveal').s; s.n = (s.n ?? 1) % 3 + 1; if (s.n === 1) s.a = 0; redraw('reveal'); };
+let ac = null, timer = null;
+$('play').onclick = () => {
+  const s = demos.find(d => d.k === 'sound').s, b = $('play'); s.on = !s.on; b.textContent = s.on ? 'עצירה' : 'השמעה';
+  clearInterval(timer); if (!s.on) return;
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const sc = [220, 261.6, 293.7, 329.6, 392, 440, 523.3]; let i = 3;
+  const note = () => { i = clamp(i + floor(Math.random() * 5) - 2, 0, 6); const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime; o.type = 'triangle'; o.frequency.value = sc[i]; g.gain.setValueAtTime(0, n); g.gain.linearRampToValueAtTime(.12, n + .03); g.gain.exponentialRampToValueAtTime(.001, n + 1.1); o.connect(g).connect(ac.destination); o.start(n); o.stop(n + 1.2); };
+  note(); timer = setInterval(note, 330);
+};
+{
+  const W = [...document.querySelectorAll('.lights button')], on = i => W[i].getAttribute('aria-pressed') === 'true', flip = i => W[i].setAttribute('aria-pressed', String(!on(i)));
+  const press = i => { const x = i % 6, y = floor(i / 6); flip(i); if (x) flip(i - 1); if (x < 5) flip(i + 1); if (y) flip(i - 6); if (y < 3) flip(i + 6); };
+  const start = () => { W.forEach((_, i) => { if (!on(i)) flip(i); }); [8, 16].forEach(press); };   // always solvable: two presses away
+  let done = false; start();
+  W.forEach((b, i) => { b.onclick = () => { if (done) { done = false; start(); $('gmsg').textContent = 'כל לחיצה הופכת חלון ואת שכניו. הדליקו את כולם.'; return; } press(i); if (W.every((_, j) => on(j))) { done = true; $('gmsg').textContent = 'הבניין מואר! לחיצה נוספת מתחילה מחדש.'; } }; });
+}
+
+// ---------- copy, and the prompt people build
+const BASE = 'תכין לי מצגת בקובץ HTML על [הנושא], לקהל של [מי יושב באולם].';
+const HEAD = '\n\nאני רוצה לשלב בה:', box = $('prompt'), adds = [...document.querySelectorAll('.add')];
+const LINE = t => `\n- ${t}: בשקף [מספר], כדי להסביר [מה].`;
+const copy = async (t, b) => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = 0; document.body.append(a); a.select(); ok = document.execCommand('copy'); a.remove(); b.focus(); }
+  const was = b.dataset.l || (b.dataset.l = b.textContent); b.textContent = ok ? 'הועתק' : 'לא הועתק'; say(ok ? 'הועתק' : 'ההעתקה לא הצליחה'); clearTimeout(b.tm); b.tm = setTimeout(() => { b.textContent = was; }, 1600);
+};
+const refresh = () => {
+  const n = adds.filter(b => b.getAttribute('aria-pressed') === 'true').length, m = n === 1 ? 'נבחר ביטוי אחד' : `נבחרו ${n} ביטויים`;
+  $('bar').hidden = !n; document.body.classList.toggle('picked', !!n); $('count').textContent = m;
+  $('hint').textContent = !n ? 'עוד לא בחרתם ביטוי. לוחצים על "הוספה לבקשה" באחד הכרטיסים.' : n > 3 ? `${m}. כדאי להסתפק בשניים או שלושה.` : `${m}.`;
+};
+adds.forEach(b => { b.onclick = () => {
+  const t = b.dataset.t, on = b.getAttribute('aria-pressed') !== 'true';
+  if (on) { if (!box.value.includes(HEAD.trim())) box.value = box.value.trimEnd() + HEAD; box.value = box.value.trimEnd() + LINE(t); }
+  else { box.value = box.value.split('\n').filter(l => !l.startsWith('- ' + t)).join('\n'); }
+  b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'נוסף לבקשה' : 'הוספה לבקשה'; b.closest('.fx').classList.toggle('on', on); refresh();
+  if (!adds.some(x => x.getAttribute('aria-pressed') === 'true')) box.value = box.value.replace(HEAD, '');
+}; });
+document.querySelectorAll('.cp').forEach(b => { b.onclick = () => copy(b.dataset.t, b); });
+$('copyall').onclick = () => copy(box.value, $('copyall'));
+$('clear').onclick = () => { adds.forEach(b => { b.setAttribute('aria-pressed', 'false'); b.textContent = 'הוספה לבקשה'; b.closest('.fx').classList.remove('on'); }); box.value = BASE; refresh(); };
+box.value = BASE; refresh();
+}
+
+</script>
+</body>
+</html>
