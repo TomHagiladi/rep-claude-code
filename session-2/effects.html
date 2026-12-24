@@ -174,6 +174,8 @@ button{font-family:inherit}
 .local .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 #motion{min-height:44px;padding:6px 16px;font-size:16px;font-weight:600;color:#fff;background:none;border:1.5px solid var(--silver);cursor:pointer}
 #motion:hover{color:var(--lit);border-color:var(--lit)}
+#motion.off{background:var(--lit);border-color:var(--lit);color:var(--ink)}
+#motion.off:hover{background:#fff;border-color:#fff;color:var(--ink)}
 #motion:focus-visible{outline-color:var(--lit)}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .fx{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);min-width:0}
@@ -868,7 +870,7 @@ const paint = () => demos.forEach(d => draw(d, STILL[d.k] ?? clock));
 const seen = new IntersectionObserver(es => es.forEach(en => { demos.find(d => d.el === en.target).vis = en.isIntersecting; }), { rootMargin: '60px' });
 demos.forEach(d => seen.observe(d.el));
 const loop = now => { const dt = min(.05, (now - last) / 1000); last = now; if (!paused) { clock += dt; demos.forEach(d => { if (d.vis) draw(d, clock); }); } requestAnimationFrame(loop); };
-const label = () => { $('motion').textContent = paused ? 'הפעלת התנועה' : 'עצירת התנועה'; };
+const label = () => { $('motion').textContent = paused ? 'הפעלת התנועה' : 'עצירת התנועה'; $('motion').classList.toggle('off', paused); };
 $('motion').onclick = () => { paused = !paused; label(); };
 const sized = new ResizeObserver(() => { if (paused) paint(); }); sized.observe(document.body);
 label(); paint(); requestAnimationFrame(loop);
