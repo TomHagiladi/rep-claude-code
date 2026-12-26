@@ -1,326 +1,90 @@
-<!DOCTYPE html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>חומרי הסדנה - קלוד קוד למנהלים, השתתפויות בנכסים</title>
-<meta name="description" content="אתר החומרים של סדנת קלוד קוד למנהלים בהשתתפויות בנכסים: דפי התרגול, המצגות וערכות התרגול.">
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מרכז הלמידה | קלוד קוד למנהלים, השתתפויות בנכסים</title>
+<meta name="description" content="אתר החומרים של סדנת קלוד קוד למנהלים בהשתתפויות בנכסים: הכנה למפגשים, דפי תרגול, מצגות וערכות תרגול.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@200;400;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
 <style>
-:root{--ink:#16181B;--graphite:#24282D;--steel:#3A3F45;--slate:#565C64;--silver:#B4B8BD;--mist:#ECEEF0;
-  --paper:#FFFFFF;--line:#D3D6DA;--lit:#FFC857;
-  --font:"Noto Sans Hebrew","Segoe UI",system-ui,sans-serif}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font);font-size:19.5px;line-height:1.7;color:var(--ink);background:var(--mist)}
-.wrap{max-width:1080px;margin-inline:auto;padding-inline:28px}
-a{color:var(--ink);text-underline-offset:3px}
-a:hover{color:var(--steel)}
-.en{direction:ltr;unicode-bidi:isolate}
+:root{--ink:#162a37;--muted:#566772;--teal:#0c665e;--mint:#e5f4ed;--paper:#f6f7f4;--white:#fff;--line:#dce4e0;--gold:#fbd78c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Noto Sans Hebrew",Arial,sans-serif}a{color:inherit;text-decoration:none}button,a,summary{touch-action:manipulation}a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bd7b0d;outline-offset:4px}.wrap{max-width:1136px;margin:auto;padding:0 28px}.header{background:#fff;border-bottom:1px solid var(--line)}.head{height:82px;display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{display:flex;gap:15px;align-items:center}.rep{font:900 23px/1 Arial;letter-spacing:1px;display:grid;place-items:center;background:var(--ink);color:white;width:55px;height:46px;border-radius:10px}.brand b{display:block;font-size:17px}.brand small{color:var(--muted);font-size:12px}.nav{display:flex;gap:25px;color:var(--muted);font-weight:600;font-size:14px}.nav a:hover{color:var(--teal)}.intro{display:flex;align-items:flex-end;justify-content:space-between;margin:31px 0 20px;gap:12px}.eyebrow{font-size:12px;letter-spacing:.04em;font-weight:800;color:var(--teal);margin:0 0 4px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,43px);line-height:1.22;letter-spacing:-1.2px}h2{font-size:25px;letter-spacing:-.45px;line-height:1.35}h3{font-size:20px;line-height:1.35}.intro p:not(.eyebrow){color:var(--muted);margin-top:5px}.draft{border:1px solid #d4ded8;border-radius:100px;padding:6px 12px;font-size:12px;white-space:nowrap;color:var(--muted);background:#fff}.dashboard{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}.next{border-radius:22px;background:var(--ink);color:#fff;padding:27px 30px;position:relative;overflow:hidden;display:flex;gap:24px;align-items:center}.next:before{content:"";position:absolute;width:235px;height:235px;border:1px solid #ffffff20;border-radius:50%;left:-100px;top:-115px;box-shadow:0 0 0 30px #ffffff08,0 0 0 60px #ffffff06;pointer-events:none}.next .info{flex:1;z-index:1}.flag{font-size:12px;font-weight:800;color:#aee7d5;margin-bottom:7px;display:block}.next h2{font-size:24px;margin-bottom:7px}.next p{color:#dae3e6;font-size:14px}.date{direction:rtl;text-align:center;min-width:104px;border-radius:15px;background:#ffffff12;border:1px solid #ffffff29;padding:14px 10px;z-index:1}.date strong{display:block;color:var(--gold);font:800 42px/1.1 Arial;letter-spacing:-2px}.date span{display:block;font-size:13px;color:#e6ecee;margin:5px 0}.date small{font-size:11px;white-space:nowrap;color:#b7c9ce}.cta{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#20313b;font-weight:800;padding:11px 17px;border-radius:11px;margin-top:15px;min-height:44px}.cta:hover{background:#ffe5b1}.prep{border:1px solid var(--line);border-radius:22px;background:white;padding:22px 24px;display:flex;flex-direction:column;justify-content:center}.prep h2{font-size:20px}.prep .label{color:var(--teal);font-size:12px;font-weight:800;margin:0 0 5px}.prep p{font-size:14px;color:var(--muted);margin:5px 0 11px}.task{display:flex;align-items:flex-start;gap:9px;margin:6px 0;font-size:14px;cursor:pointer}.task input{width:18px;height:18px;accent-color:var(--teal);flex:none;margin:2px 0 0}.task:has(input:checked) span{text-decoration:line-through;color:var(--muted)}.prep .hint{color:var(--muted);font-size:12px;margin-top:8px}.section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:31px 0 13px}.section-title p{font-size:13px;color:var(--muted)}.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}.card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px 20px}.cardhead{display:flex;align-items:center;gap:12px;margin-bottom:15px}.number{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--mint);color:var(--teal);font:800 22px/1 Arial;flex:none}.cardhead h3{margin-bottom:3px}.meta{font-size:12px;color:var(--muted)}.badge{font-size:12px;font-weight:700;color:var(--teal);background:var(--mint);padding:3px 8px;border-radius:25px;margin-inline-start:5px}.resources{display:grid;grid-template-columns:1fr 1fr;gap:9px}.resource{display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:11px 10px;border-radius:12px;min-height:70px;transition:background .15s,border .15s}.resource:hover{background:var(--mint);border-color:#b3d8cb}.ico{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#f0f5f3;flex:none;color:var(--teal);font-size:17px;font-weight:800}.resource strong{display:block;font-size:14px}.resource small{display:block;font-size:11px;color:var(--muted)}.primary{background:#eaf6f0;border-color:#b5ddcf}.more{display:flex;gap:11px;flex-wrap:wrap;border:1px solid var(--line);padding:16px;background:white;border-radius:17px;margin-bottom:25px}.more a{border-radius:9px;padding:8px 12px;font-size:13px;color:var(--teal);font-weight:700;background:var(--mint)}.more a:hover{background:#cae8d9}footer{border-top:1px solid var(--line);padding:18px 0 27px;color:var(--muted);font-size:12px}footer a{text-decoration:underline}.preview-note{display:none}
+@media(max-width:700px){.wrap{padding:0 16px}.head{height:65px}.brand{gap:9px}.rep{width:43px;height:38px;font-size:18px}.brand b{font-size:14px}.brand small{font-size:11px}.nav{display:none}.intro{margin:23px 0 15px;align-items:flex-start}.intro p:not(.eyebrow){font-size:13px;max-width:280px}.draft{font-size:10px;padding:4px 8px}.dashboard,.cards{grid-template-columns:1fr;gap:12px}.next{padding:20px 18px;gap:14px;border-radius:18px}.next h2{font-size:21px}.next .info p{font-size:13px}.date{min-width:86px;padding:11px 7px}.date strong{font-size:34px}.cta{font-size:14px;min-height:44px;padding:10px 12px}.prep{padding:17px 19px;border-radius:18px}.section-title{margin:23px 0 10px;align-items:flex-start;flex-direction:column;gap:1px}.section-title h2{font-size:23px}.cards .card{padding:16px 14px}.cardhead h3{font-size:18px}.resources{gap:7px}.resource{min-height:62px;padding:9px 7px}.ico{width:27px;height:27px}.resource strong{font-size:13px}.resource small{font-size:10.5px}.more{gap:8px}.more a{font-size:12px}}
+@media(max-width:370px){.resources{grid-template-columns:1fr}.intro{display:block}.draft{display:inline-block;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition:none}}
+
+/* production safeguards: original brands, deep links, keyboard access and mobile layout */
+html{scroll-padding-top:16px}
+body{font-family:"Noto Sans Hebrew","Segoe UI",Arial,sans-serif}
+.skip-link{position:absolute;top:-150px;right:16px;background:var(--ink);color:white;padding:12px 18px;border-radius:8px;z-index:10}
+.skip-link:focus{top:10px}
+.head{min-height:82px;height:auto;padding-block:12px;flex-wrap:wrap}
+.brandlogo{width:99px;max-height:46px;height:auto;object-fit:contain;flex:none}
+.tomlogo{max-width:100px;max-height:43px;width:auto;height:auto;object-fit:contain}
+.nav{margin-inline-start:auto}
+.nav a{display:inline-flex;align-items:center;min-height:44px}
+.brand small{line-height:1.45;display:block}
+.brand b{white-space:nowrap}
+.intro{margin-top:28px}
+.date span.year{font-size:11px;margin-top:1px}
+.next .info{min-width:0}
+.prep .task{min-height:38px;align-items:center;margin:2px 0;font-size:14px;line-height:1.45}
+.task input{margin:0;width:19px;height:19px}
+.prep a,.help-text a{color:var(--teal);text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.prep-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.prep-links a{display:inline-flex;align-items:center;min-height:38px;font-size:13px}
+.prep .hint{margin-top:3px}
+.reset{font:inherit;font-size:12px;color:var(--teal);padding:3px 8px;min-height:38px;border:0;border-radius:8px;background:transparent;text-decoration:underline;cursor:pointer}
+.reset[hidden]{display:none}
+.reset:focus-visible{outline:3px solid #bd7b0d;outline-offset:4px}
+.carddesc{font-size:13px;color:var(--muted);margin:-5px 0 13px}
+.meta{line-height:1.6}
+.resource{min-width:0}
+.resource>span:last-child{min-width:0}
+.resource strong,.resource small{overflow-wrap:anywhere}
+.more a{display:inline-flex;align-items:center;min-height:44px}
+.setup{border-radius:17px;background:#fff;border:1px solid var(--line);margin:-10px 0 26px;padding:0 18px;color:var(--ink)}
+.setup summary{cursor:pointer;padding:15px 0;color:var(--teal);font-size:16px;font-weight:700;min-height:44px}
+.setup ol{padding-inline-start:24px;margin:0 0 17px;color:var(--muted);font-size:14px}
+.setup li{margin:8px 0}
+.setup a{color:var(--teal);font-weight:700;text-decoration:underline}
+footer{font-size:13px}
+footer .footlinks{display:flex;flex-wrap:wrap;gap:8px 18px}
+footer .footlinks a{display:inline-flex;align-items:center;min-height:44px}
+footer .who{font-weight:800;color:var(--ink);margin-bottom:3px;font-size:16px}
+footer .accessibility-statement{border-top:1px solid var(--line);margin-top:15px;padding-top:13px;max-width:790px}
+footer .accessibility-statement h2{font-size:16px;margin-bottom:6px}
+footer .accessibility-statement p{margin:5px 0}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.skip-link{position:absolute;top:-100%;right:0;background:var(--ink);color:#fff;padding:.75rem 1.5rem;font-weight:700;z-index:200;text-decoration:none}
-.skip-link:focus{top:0;outline:3px solid var(--lit);outline-offset:2px}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
-.hero a:focus-visible,footer a:focus-visible{outline-color:var(--lit)}
-
-/* the two logos, on white, the way both were drawn */
-.brands{background:var(--paper);border-bottom:1px solid var(--line)}
-.brands .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:16px}
-.brands img{display:block;height:78px;width:auto}
-.brands img.tom{height:52px}
-
-/* hero: graphite, the title in two weights like the wordmark, and the building */
-.hero{background:linear-gradient(150deg,var(--steel) 0%,var(--graphite) 48%,var(--ink) 100%);color:#fff;overflow:hidden;position:relative}
-.hero .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;padding-block:44px 0}
-.hero-tx{padding-bottom:44px;max-width:660px}
-.eyebrow{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:.14em;color:var(--lit)}
-h1{margin:0;font-size:clamp(40px,6.2vw,76px);line-height:1.02;letter-spacing:-.01em}
-h1 .thin{display:block;font-weight:200;color:var(--silver)}
-h1 .heavy{display:block;font-weight:900;color:#fff}
-.lede{margin:22px 0 0;font-size:21px;font-weight:400;color:#fff;max-width:30em}
-.by{margin:10px 0 0;font-size:17px;color:var(--silver)}
-.now{margin:24px 0 0;padding:18px 20px;background:rgba(255,255,255,.07);border:1px solid var(--steel);border-inline-start:6px solid var(--lit)}
-.now p{margin:0 0 12px;font-size:19px;color:#fff}
-.now p b{color:var(--lit)}
-.btns{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;font-size:18px;font-weight:600;text-decoration:none;border:2px solid var(--lit)}
-.btn.main{background:var(--lit);color:var(--ink)}
-.btn.main:hover{background:#fff;border-color:#fff;color:var(--ink)}
-.btn.alt{color:#fff}
-.btn.alt:hover{color:var(--lit)}
-
-.tower{display:flex;direction:ltr;align-items:flex-end;flex:none;margin-bottom:-2px}
-.face{display:grid;gap:6px;padding:8px 8px 0}
-.face i{display:block;background:linear-gradient(165deg,#D4D7DB,#8D9299)}
-.face i.on{background:var(--lit);box-shadow:0 0 14px rgba(255,200,87,.55)}
-.front{grid-template-columns:repeat(6,26px);background:#6F747B;transform:skewY(7deg);transform-origin:right bottom}
-.front i{height:24px}
-.side{grid-template-columns:repeat(3,17px);background:#4B5057;transform:skewY(-16deg);transform-origin:left bottom}
-.side i{height:24px;background:linear-gradient(165deg,#A4A8AE,#6A6F76)}
-
-/* in-page nav */
-.local{background:var(--ink)}
-.local ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 6px}
-.local a{display:block;padding:12px 14px;min-height:48px;color:#fff;text-decoration:none;font-size:17px;font-weight:600}
-.local a:hover{color:var(--lit)}
-.local a:focus-visible{outline-color:var(--lit)}
-
-main{padding-block:56px 72px}
-section{margin-bottom:64px}
-h2{margin:0 0 22px;font-size:clamp(30px,4.4vw,44px);line-height:1.12;font-weight:900;letter-spacing:-.01em}
-h2 .thin{font-weight:200;color:var(--slate)}
-.intro{margin:-10px 0 26px;color:var(--slate);max-width:38em}
-
-/* the route: three floors */
-.floors{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.floor{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center;background:var(--paper);border:1px solid var(--line);
-  border-inline-start:8px solid var(--silver);padding:22px 26px}
-.floor.next{border-inline-start-color:var(--ink)}
-.floor.done{border-inline-start-color:var(--slate)}
-.lvl{font-size:64px;font-weight:200;line-height:1;color:var(--slate);direction:ltr;min-width:1.5em;text-align:center}
-.floor.next .lvl{font-weight:900;color:var(--ink)}
-.when{margin:0;font-size:16px;font-weight:600;color:var(--slate)}
-.floor h3{margin:2px 0 4px;font-size:27px;line-height:1.2;font-weight:900}
-.floor p.tx{margin:0}
-.chip{display:inline-block;margin-top:10px;padding:3px 12px;font-size:15px;font-weight:600;border:1.5px solid var(--slate);color:var(--slate);background:var(--paper)}
-.floor.next .chip{background:var(--ink);border-color:var(--ink);color:var(--lit)}
-.floor.done .chip{background:var(--mist)}
-.wins{display:grid;grid-template-columns:repeat(4,18px);gap:5px;direction:ltr}
-.wins i{display:block;height:20px;border:1.5px solid var(--silver);background:var(--mist)}
-.wins i.on{background:var(--lit);border-color:var(--ink)}
-.go{display:inline-block;margin-top:12px;margin-inline-start:12px;font-weight:600}
-
-/* checklist */
-.checks{margin:0;padding:0;list-style:none;counter-reset:c;display:grid;gap:10px}
-.checks li{counter-increment:c;position:relative;background:var(--paper);border:1px solid var(--line);padding:16px 76px 16px 22px}
-.checks a,footer a{display:inline-block;padding-block:10px}
-.checks li::before{content:counter(c,decimal-leading-zero);position:absolute;right:22px;top:12px;font-size:30px;font-weight:200;color:var(--slate);direction:ltr}
-
-/* material cards */
-.mats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.mats>li:last-child:nth-child(odd){grid-column:1/-1}
-.mat{display:flex;flex-direction:column;gap:8px;height:100%;min-height:44px;padding:24px 26px;background:var(--paper);color:var(--ink);text-decoration:none;
-  border:1px solid var(--line);border-top:6px solid var(--ink);transition:transform .15s ease,box-shadow .15s ease}
-.mat:hover{color:var(--ink);transform:translateY(-3px);box-shadow:0 8px 22px rgba(22,24,27,.12)}
-.mat:hover .act{background:var(--steel)}
-.mat:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.mat.new{border-top-color:var(--lit)}
-.mat .top{display:flex;align-items:center;gap:12px}
-.mat svg{width:38px;height:38px;flex:none;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.mat .mt{font-size:26px;font-weight:900;line-height:1.2}
-.mat .tag{font-size:15px;font-weight:600;background:var(--lit);color:var(--ink);padding:1px 10px;margin-inline-start:auto}
-.mat .md{font-size:18px;color:var(--slate);line-height:1.55}
-.mat .act{align-self:flex-start;margin-top:auto;padding:9px 22px;font-size:18px;font-weight:600;background:var(--ink);color:var(--lit)}
-.sec-when{margin:0 0 4px;font-size:16px;font-weight:600;letter-spacing:.08em;color:var(--slate)}
-.pending{margin:0;padding:18px 22px;background:var(--paper);border:1px dashed var(--slate);color:var(--slate)}
-
-.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tools a{display:block;height:100%;min-height:44px;padding:18px 20px;background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--ink);text-decoration:none}
-.tools a:hover{border-top-color:var(--slate)}
-.tools b{display:block;font-size:21px;font-weight:900}
-.tools span{display:block;font-size:17px;color:var(--slate)}
-
-footer{background:var(--ink);color:var(--silver);padding-block:44px 54px;font-size:16px}
-footer a{color:#fff}
-footer a:hover{color:var(--lit)}
-footer .who{margin:0 0 6px;font-size:19px;color:#fff;font-weight:600}
-.accessibility-statement{margin-top:28px;padding:20px 24px;border:1px solid var(--slate);max-width:700px}
-.accessibility-statement h2{font-size:21px;margin:0 0 8px;color:#fff}
-.accessibility-statement p{margin:0 0 8px}
-
-@media (max-width:1024px){
-  .hero .wrap{gap:24px}
-  .front{grid-template-columns:repeat(5,22px)}.front i:nth-child(6n){display:none}
-}
-@media (max-width:768px){
-  body{font-size:17px}
-  .hero .wrap{flex-direction:column;align-items:flex-start;padding-block:40px 0}
-  .hero-tx{padding-bottom:28px}
-  .tower{align-self:flex-end;transform:scale(.8);transform-origin:left bottom}
-  .floor{grid-template-columns:auto 1fr;gap:16px;padding:18px}
-  .wins{display:none}
-  .lvl{font-size:46px}
-  .mats,.tools{grid-template-columns:1fr}
-  .btn{flex:1 1 100%;justify-content:center}
-  .brands img{height:48px}.brands img.tom{height:40px}
-}
-@media (max-width:480px){
-  .wrap{padding-inline:18px}
-  .tower{display:none}
-  .hero-tx{padding-bottom:40px}
-  .checks li{padding:54px 18px 16px}
-  .brands img{height:38px}.brands img.tom{height:32px}
-  .local a{padding:12px 10px}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important;scroll-behavior:auto !important}
-}
-</style>
-</head>
-<body>
-<a href="#main-content" class="skip-link">דלג לתוכן הראשי</a>
-
-<header>
-  <div class="brands">
-    <div class="wrap">
-      <img src="assets/rep-logo.png" alt="השתתפויות בנכסים, REP - ניהול נדל&quot;ן עסקי" width="1224" height="524">
-      <img class="tom" src="assets/tom-logo.png" alt="תום הגלעדי - הלוגו">
-    </div>
-  </div>
-  <div class="hero">
-    <div class="wrap">
-      <div class="hero-tx">
-        <p class="eyebrow">חומרי הסדנה</p>
-        <h1><span class="thin">קלוד קוד</span><span class="heavy">למנהלים</span></h1>
-        <p class="lede">שלושה מפגשים, דצמבר 2026–ינואר 2027. כל החומרים במקום אחד: סיכומים, דפי תרגול, מצגות וערכות תרגול.</p>
-        <p class="by">מנחה: תום הגלעדי</p>
-        <div class="now">
-          <p><b>המפגש הבא:</b> יום חמישי, 7.1.2027, <span class="en">14:00-17:00</span></p>
-          <div class="btns">
-            <a class="btn main" href="session-2/index.html">דף התרגול, מפגש 2</a>
-            <a class="btn alt" href="#s2">כל החומרים של מפגש 2</a>
-          </div>
-        </div>
-      </div>
-      <div class="tower" aria-hidden="true">
-        <div class="face front"><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="face side"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-    </div>
-  </div>
-  <nav class="local" aria-label="ניווט בדף">
-    <div class="wrap">
-      <ul>
-        <li><a href="#s2">חומרי מפגש 2</a></li><li><a href="#s1">חומרי מפגש 1</a></li>
-        <li><a href="#route">שלושת המפגשים</a></li>
-        <li><a href="#before">לפני המפגש הבא</a></li>
-        <li><a href="#tools">שימושי בכל מפגש</a></li>
-        <li><a href="#contact">יצירת קשר</a></li>
-      </ul>
-    </div>
-  </nav>
-</header>
-
-<main id="main-content">
-<div class="wrap">
-
-  <section id="s2" aria-labelledby="h-s2">
-    <p class="sec-when">מפגש 2 &middot; 24.12.2026</p>
-    <h2 id="h-s2"><span class="thin">חומרי המפגש:</span> מהשאלות שלכם לסביבת עבודה</h2>
-    <ul class="mats">
-      <li><a class="mat" href="session-2/index.html">
-        <span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span class="mt">דף התרגול</span></span>
-        <span class="md">כל הבקשות להעתקה, שלב אחרי שלב. פותחים במחשב.</span>
-        <span class="act">לפתיחת הדף<span class="sr-only">: דף התרגול, מפגש 2</span></span>
-      </a></li>
-      <li><a class="mat" href="session-2/deck/index.html">
-        <span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12"/><path d="M12 16.5v4M8 20.5h8"/></svg><span class="mt">המצגת</span></span>
-        <span class="md">34 שקופיות. החץ השמאלי מתקדם, והימני חוזר.</span>
-        <span class="act">לפתיחת המצגת<span class="sr-only">: המצגת, מפגש 2</span></span>
-      </a></li>
-      <li><a class="mat new" href="session-2/effects.html">
-        <span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.2 6.3 6.3 2.2-6.3 2.2L12 20.5l-2.2-6.3L3.5 12l6.3-2.2z"/></svg><span class="mt">מילון פקודות למצגות בקוד</span><span class="tag">חדש</span></span>
-        <span class="md">23 ביטויים שמוסיפים לבקשה ממצגת, עם הדגמה חיה לכל אחד.</span>
-        <span class="act">לפתיחת המילון<span class="sr-only">: מילון פקודות למצגות בקוד, מפגש 2</span></span>
-      </a></li>
-    </ul>
-  </section>
-  <section id="s1" aria-labelledby="h-s1">
-    <p class="sec-when">מפגש 1 &middot; 17.12.2026</p>
-    <h2 id="h-s1"><span class="thin">חומרי המפגש:</span> מצ&#x27;אט לסוכן</h2>
-    <ul class="mats">
-      <li><a class="mat new" href="session-1/summary.html">
-        <span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 15h6"/></svg><span class="mt">סיכום המפגש</span><span class="tag">חדש</span></span>
-        <span class="md">מה עשינו, שלושה דברים לזכור, ואיך נכנסים עכשיו למצב תכנון.</span>
-        <span class="act">לפתיחה<span class="sr-only">: סיכום המפגש, מפגש 1</span></span>
-      </a></li>
-      <li><a class="mat" href="session-1/index.html">
-        <span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg><span class="mt">דף התרגול</span></span>
-        <span class="md">כל הבקשות להעתקה, שלב אחרי שלב. פותחים במחשב.</span>
-        <span class="act">לפתיחת הדף<span class="sr-only">: דף התרגול, מפגש 1</span></span>
-      </a></li>
-      <li><a class="mat" href="session-1/deck/index.html">
-        <span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="12"/><path d="M12 16.5v4M8 20.5h8"/></svg><span class="mt">המצגת</span></span>
-        <span class="md">37 שקופיות. החץ השמאלי מתקדם, והימני חוזר.</span>
-        <span class="act">לפתיחת המצגת<span class="sr-only">: המצגת, מפגש 1</span></span>
-      </a></li>
-      <li><a class="mat" href="session-1/claude-code-kit-rep.zip" download>
-        <span class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5h6l2 2.5h9v9.5h-17z"/><path d="M12 12.5v4.5M9.8 15l2.2 2.2 2.2-2.2"/></svg><span class="mt">ערכת התרגול</span></span>
-        <span class="md">&quot;מגדל אלמוג&quot;, בניין משרדים בדוי. קובץ מכווץ - את החילוץ עושה קלוד.</span>
-        <span class="act">להורדה<span class="sr-only">: ערכת התרגול, מפגש 1</span></span>
-      </a></li>
-    </ul>
-  </section>
-
-  <section id="route" aria-labelledby="h-route">
-    <h2 id="h-route"><span class="thin">המסלול:</span> שלושת המפגשים</h2>
-    <p class="intro">בכל מפגש עולים קומה: מהיכרות עם הכלי, דרך סביבת עבודה משלכם, ועד כלי שעובד בשבילכם. החומרים של כל מפגש עולים לכאן לקראתו, ונשארים כאן גם אחריו.</p>
-    <ol class="floors">
-      <li class="floor done">
-        <div class="lvl" aria-hidden="true">01</div>
-        <div>
-          <p class="when">מפגש 1 &middot; יום חמישי, 17.12.2026 &middot; <span class="en">17:00-20:00</span></p>
-          <h3>מצ&#x27;אט לסוכן</h3>
-          <p class="tx">מכירים את הכלי, שולטים בו, ויוצאים עם תוצר ראשון.</p>
-          <span class="chip">התקיים</span><a class="go" href="#s1">לחומרי המפגש</a>
-        </div>
-        <div class="wins" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      </li>
-      <li class="floor done">
-        <div class="lvl" aria-hidden="true">02</div>
-        <div>
-          <p class="when">מפגש 2 &middot; יום חמישי, 24.12.2026 &middot; <span class="en">15:00-18:00</span></p>
-          <h3>מהשאלות שלכם לסביבת עבודה</h3>
-          <p class="tx">קובץ הוראות, סקילים, פרויקטים, וחיבור לכלים שאתם כבר עובדים בהם. עובדים על הקבצים שלכם.</p>
-          <span class="chip">התקיים</span><a class="go" href="#s2">לחומרי המפגש</a>
-        </div>
-        <div class="wins" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </li>
-      <li class="floor next">
-        <div class="lvl" aria-hidden="true">03</div>
-        <div>
-          <p class="when">מפגש 3 &middot; יום חמישי, 7.1.2027 &middot; <span class="en">14:00-17:00</span></p>
-          <h3>כלי שעובד, ועצמאות</h3>
-          <p class="tx">כל אחד בונה כלי למשימה שלו, ולומד להמשיך לבד.</p>
-          <span class="chip">המפגש הבא</span>
-        </div>
-        <div class="wins" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      </li>
-    </ol>
-  </section>
-
-  <section id="before" aria-labelledby="h-before">
-    <h2 id="h-before"><span class="thin">לפני</span> המפגש הבא</h2>
-    <p class="intro">מי שעוד לא הספיק: חמש דקות של הכנה, כדי שנתחיל ישר מהעבודה.</p>
-    <ol class="checks">
+@media(max-width:700px){.head{min-height:66px;padding-block:10px;gap:6px 9px;flex-wrap:nowrap}.brand{min-width:0}.brandlogo{width:64px;max-height:37px}.tomlogo{max-width:55px;max-height:36px}.brand small{font-size:10.5px}.brand b{font-size:14px}.intro{margin-top:22px}.next .info p{font-size:13.5px}.prep .task{font-size:14px}.prep .hint{font-size:11px}.resource{min-height:69px}.resource small{font-size:11px}.resources{gap:7px}.section-title p{font-size:13px}}
+@media(max-width:370px){.brand small{font-size:10px}.tomlogo{max-width:43px}.brandlogo{width:53px}.next{gap:11px;padding:18px 14px}.date{min-width:75px}.cta{font-size:13px}.next h2{font-size:19px}}
+</style></head>
+<body><a class="skip-link" href="#main-content">דלג לתוכן הראשי</a><header class="header"><div class="wrap head"><div class="brand"><img class="brandlogo" src="assets/rep-logo.png" alt="השתתפויות בנכסים, REP – ניהול נדל״ן עסקי" width="1224" height="524"><div><b>מרכז הלמידה</b><small>השתתפויות בנכסים · תום הגלעדי</small></div></div><nav class="nav" aria-label="ניווט"><a href="#next">המפגש הבא</a><a href="#materials">חומרי מפגשים</a><a href="#tools">כלים שימושיים</a><a href="#contact">יצירת קשר</a></nav><img class="tomlogo" src="assets/tom-logo.png" alt="תום הגלעדי – הלוגו"></div></header>
+<main class="wrap" id="main-content"><div class="intro"><div><p class="eyebrow">הסדנה שלכם</p><h1>קלוד קוד למנהלים</h1><p>כל מה שאתם צריכים לפני המפגש, במהלכו ואחריו.</p></div></div>
+<section class="dashboard" id="route" aria-label="המפגש הבא והכנה">
+<article class="next" id="next"><div class="info"><span class="flag">● המפגש הבא · 3 מתוך 3</span><h2>כלי שעובד, ועצמאות</h2><p>בונים כלי למשימה חוזרת מהעבודה וממשיכים לבד.</p><a class="cta" href="#prep">מה להכין למפגש ←</a></div><div class="date"><strong>7.1</strong><span>יום חמישי</span><span class="year">2027</span><small dir="ltr">14:00–17:00</small></div></article>
+<article class="prep" id="prep"><div class="label">הכנה למפגש 3</div><h2>שלוש פעולות לפני שמגיעים</h2><p>כדי להתחיל ישר מהעבודה.</p><label class="task"><input type="checkbox"><span>בחרו משימה שחוזרת בכל שבוע או חודש ושאפשר לבדוק את התוצאה שלה</span></label><label class="task"><input type="checkbox"><span>נסו לבצע אותה פעם אחת עם קלוד</span></label><label class="task"><input type="checkbox"><span>הביאו שניים־שלושה קבצים שמותר לשתף לפי מדיניות החברה</span></label><div class="prep-links"><a href="session-2/index.html#task">בחירת המשימה והנוסח להעתקה</a><a href="session-2/index.html#next">מה לוקחים מהמפגש הקודם</a></div><p class="hint" id="prep-status">סמנו לעצמכם מה כבר הכנתם.</p><button type="button" class="reset" id="prep-reset" hidden>איפוס הסימון</button></article></section>
+<div class="section-title" id="materials"><div><h2>חומרי המפגשים</h2><p>בחרו מפגש ופתחו את החומר ישירות, בלי לחפש.</p></div><span class="badge">2 מפגשים התקיימו</span></div>
+<section class="cards" aria-label="מפגשים שהתקיימו">
+<article class="card" id="s2"><div class="cardhead"><span class="number" aria-hidden="true">02</span><div><h3>מהשאלות שלכם לסביבת עבודה</h3><span class="meta">24.12.2026 · מפגש 2 · <bdi>15:00–18:00</bdi></span></div></div><p class="carddesc">קובץ הוראות, סקילים, פרויקטים וחיבור לכלים שאתם כבר עובדים בהם.</p><div class="resources">
+<a class="resource primary" href="session-2/index.html"><span class="ico" aria-hidden="true">✎</span><span><strong>דף התרגול</strong><small>כל הבקשות להעתקה</small></span></a>
+<a class="resource" href="session-2/deck/index.html"><span class="ico" aria-hidden="true">▤</span><span><strong>מצגת</strong><small>34 שקופיות</small></span></a>
+<a class="resource" href="session-2/effects.html"><span class="ico" aria-hidden="true">✦</span><span><strong>מילון הפקודות</strong><small>23 הדגמות חיות</small></span></a></div></article>
+<article class="card" id="s1"><div class="cardhead"><span class="number" aria-hidden="true">01</span><div><h3>מצ'אט לסוכן</h3><span class="meta">17.12.2026 · מפגש 1 · <bdi>17:00–20:00</bdi></span></div></div><p class="carddesc">מכירים את הכלי, שולטים בו ויוצאים עם תוצר ראשון.</p><div class="resources">
+<a class="resource primary" href="session-1/summary.html"><span class="ico" aria-hidden="true">☷</span><span><strong>סיכום המפגש</strong><small>מה עשינו ומה לזכור</small></span></a>
+<a class="resource" href="session-1/index.html"><span class="ico" aria-hidden="true">✎</span><span><strong>דף התרגול</strong><small>כל הבקשות להעתקה</small></span></a>
+<a class="resource" href="session-1/deck/index.html"><span class="ico" aria-hidden="true">▤</span><span><strong>מצגת</strong><small>37 שקופיות</small></span></a>
+<a class="resource" href="session-1/claude-code-kit-rep.zip" download><span class="ico" aria-hidden="true">↓</span><span><strong>ערכת תרגול</strong><small>ZIP להורדה</small></span></a></div></article>
+</section>
+<section id="tools"><div id="help"></div><div class="section-title"><div><h2>נתקעתם? כאן מתחילים</h2><p>הכוונה מהירה במקום לחפש בתוך המצגת.</p></div></div><div class="more"><a href="https://claude.com/download">התקנת קלוד למחשב ↗</a><a href="session-1/index.html#ask">איך מבקשים מסוכן ↗</a><a href="session-1/index.html#trouble">פתרון תקלות ↗</a><a href="session-1/index.html#privacy">פרטיות ואבטחת מידע ↗</a></div></section><details class="setup" id="before"><summary>כניסה והתקנה: מה לבדוק לפני שמגיעים</summary><ol >
       <li><b>היכנסו עם המייל של העבודה.</b> לא עם חשבון פרטי. קיבלתם במייל הזמנה לחשבון הצוות של החברה בקלוד? אשרו אותה קודם.</li>
       <li><b>התקינו את האפליקציה של קלוד למחשב.</b> ההתקנה מ<a href="https://claude.com/download">דף ההורדה של קלוד</a>. נתקעתם בהרשאות? פנו למחשוב לפני המפגש.</li>
       <li><b>בדקו שמופיעה הלשונית <span class="en" lang="en">Code</span>.</b> פתחו את האפליקציה, והיכנסו. בראש סרגל הצד יש כמה סמלים, והלשונית שלנו היא הסמל <span class="en" lang="en" dir="ltr">&lt;/&gt;</span>.</li>
       <li><b>הביאו מחשב נייד ומטען.</b> עובדים על המחשב שלכם, לא על טלפון.</li>
       <li><b>נסו משימה אחת אמיתית מהעבודה,</b> על קובץ שמותר לתת לקלוד לפי מדיניות אבטחת המידע של החברה. בלי מספרי זהות, פרטי חשבון בנק וסיסמאות. רשמו איפה נתקעתם.</li>
     </ol>
-  </section>
-
-  <section id="tools" aria-labelledby="h-tools">
-    <h2 id="h-tools"><span class="thin">שימושי</span> בכל מפגש</h2>
-    <ul class="tools">
-      <li><a href="session-1/index.html#ask"><b>איך מבקשים מסוכן</b><span>תבנית של חמש שורות, להעתקה.</span></a></li>
-      <li><a href="session-1/index.html#trouble"><b>כשמשהו לא עובד</b><span>מה קורה, ומה עושים.</span></a></li>
-      <li><a href="session-1/index.html#privacy"><b>פרטיות</b><span>מה הכלי רואה, ומה לא מכניסים.</span></a></li>
-    </ul>
-  </section>
-
-</div>
-</main>
-
-<footer id="contact">
-  <div class="wrap">
+  </details></main>
+<footer id="contact"><div class="wrap">
     <p class="who">תום הגלעדי</p>
     <p>הטמעת בינה מלאכותית בארגונים ובמערכת החינוך</p>
-    <p><a href="mailto:tomhagiladi@gmail.com" class="en">tomhagiladi@gmail.com</a> &middot; <a href="https://www.tomhagiladi.com/">האתר של תום הגלעדי</a></p>
+    <p class="footlinks"><a href="mailto:tomhagiladi@gmail.com" class="en">tomhagiladi@gmail.com</a> · <a href="https://www.tomhagiladi.com/">האתר של תום הגלעדי</a></p>
     <div class="accessibility-statement">
       <h2>הצהרת נגישות</h2>
       <p>אתר זה עומד בדרישות תקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013, ותקן ישראלי ת"י 5568 המבוסס על הנחיות <span class="en" lang="en">WCAG 2.0</span> ברמה <span class="en" lang="en">AA</span>.</p>
@@ -329,5 +93,31 @@ footer .who{margin:0 0 6px;font-size:19px;color:#fff;font-weight:600}
     </div>
   </div>
 </footer>
-</body>
-</html>
+<script>
+(function(){
+  const boxes=Array.from(document.querySelectorAll('#prep input[type=checkbox]'));
+  const status=document.getElementById('prep-status'), reset=document.getElementById('prep-reset');
+  const key='rep-claude-code:prep-3:2027-01-07';
+  let persistent=true;
+  try {
+    const saved=JSON.parse(localStorage.getItem(key)||'null');
+    if(Array.isArray(saved)&&saved.length===boxes.length) boxes.forEach((box,i)=>{box.checked=saved[i]===true});
+    localStorage.setItem(key,JSON.stringify(boxes.map(box=>box.checked)));
+  } catch(e){persistent=false}
+  status.setAttribute('role','status');
+  function refresh(save){
+    if(save&&persistent)try{localStorage.setItem(key,JSON.stringify(boxes.map(box=>box.checked)))}catch(e){persistent=false}
+    const n=boxes.filter(box=>box.checked).length;
+    status.textContent=n+' מתוך '+boxes.length+' הושלמו. '+(persistent?'הסימון נשמר רק בדפדפן הזה.':'הסימון אינו נשמר לאחר סגירת הדף.');
+    reset.hidden=n===0;
+  }
+  boxes.forEach(box=>box.addEventListener('change',()=>refresh(true)));
+  reset.addEventListener('click',()=>{boxes.forEach(box=>{box.checked=false});refresh(true);boxes[0].focus()});
+  refresh(false);
+  // Open the install guidance on arrival through its existing deep link.
+  const before=document.getElementById('before');
+  function showSetup(){if(location.hash==='#before')before.open=true}
+  window.addEventListener('hashchange',showSetup);showSetup();
+})();
+</script>
+</body></html>
